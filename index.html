@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0B0C0E">
+<meta name="description" content="Lunar Atlas · 星藏 — one memory, one star. A private lunar-calendar star atlas for your photos.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Lunar Atlas">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>星藏 · Lunar Atlas</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;600&display=swap">
@@ -839,6 +847,27 @@ button:not(:disabled):hover svg{filter:drop-shadow(0 0 4px rgba(var(--rc,215,220
 .calm .rpl,.calm .fxRing,.calm .fxw::before{display:none!important}
 .calm [class*="fx-"],.calm [class*="fx-"] svg{animation:none!important}
 @media (prefers-reduced-motion:reduce){button,button:active{scale:none!important}.rpl,.fxRing,.fxw::before{display:none!important}[class*="fx-"],[class*="fx-"] svg{animation:none!important}}
+
+/* ===================== v17 · language switch ===================== */
+.langSwitch{order:3;display:inline-flex;align-items:center;gap:2px;padding:3px;border-radius:999px;flex:none;position:relative;z-index:3;
+  background:linear-gradient(162deg,rgba(40,41,46,.42),rgba(22,23,27,.5));-webkit-backdrop-filter:blur(12px) saturate(1.25);backdrop-filter:blur(12px) saturate(1.25);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12),inset 0 0 0 1px rgba(255,255,255,.07),0 6px 18px rgba(0,0,0,.25)}
+.langSwitch button{appearance:none;border:0;background:transparent;color:rgba(230,232,236,.66);font:600 12px/1 system-ui,-apple-system,"PingFang SC","Noto Sans SC",sans-serif;letter-spacing:.03em;
+  padding:0 11px;height:28px;min-width:40px;border-radius:999px;cursor:pointer;transition:background-color .25s ease,color .25s ease}
+.langSwitch button:hover{color:#E6E8EC}
+.langSwitch button[aria-pressed="true"]{background:rgba(230,232,236,.92);color:#111215;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.langSwitch button:focus-visible{outline:2px solid rgba(215,220,228,.6);outline-offset:2px}
+.head{display:flex;align-items:center}
+.head .brand{order:1}.head .lensGroup{order:2}.head .headActions{order:4}
+.head .langSwitch{margin-left:auto;margin-right:12px}
+.head .headActions{margin-left:0}
+@media (max-width:900px){
+  .head .langSwitch{margin-right:0}
+  .langSwitch button{padding:0 9px;min-width:36px;height:30px}
+}
+html[lang="en"] .today{white-space:normal;max-width:240px}
+@media (max-width:520px){ html[lang="en"] .brand b, html[lang="en"] .brand small{display:none} }
+@media (max-width:380px){ html[lang="en"] .brand small{display:none} .langSwitch button{padding:0 7px;min-width:32px} }
 </style>
 </head>
 <body>
@@ -861,6 +890,7 @@ button:not(:disabled):hover svg{filter:drop-shadow(0 0 4px rgba(var(--rc,215,220
       <svg viewBox="0 0 62 68" aria-hidden="true"><g fill="none" stroke="#D7DCE4" stroke-width="1.6"><circle cx="31" cy="34" r="23"/><ellipse cx="31" cy="34" rx="23" ry="12" transform="rotate(-31 31 34)" stroke="#8E929A" opacity=".8"/></g><path fill="#F3F4F6" d="M31 16c1.35 11.18 3.82 15.12 14 18-10.18 2.88-12.65 6.82-14 18-1.35-11.18-3.82-15.12-14-18 10.18-2.88 12.65-6.82 14-18Z"/><circle cx="47" cy="24" r="2.6" fill="#4FC28F"/></svg>
       <b>星藏</b><small>LUNAR ATLAS</small>
     </a>
+    <div class="langSwitch" role="group" aria-label="Language / 语言"><button type="button" data-lang="en" lang="en" aria-pressed="true">EN</button><button type="button" data-lang="zh" lang="zh-CN" aria-pressed="false">中文</button></div>
     <nav class="lensGroup" data-lens-h="40" aria-label="主导航"><span class="lens navLens" aria-hidden="true"></span><button class="tab" id="atlasTab" aria-current="page">星图</button><button class="tab" id="archiveTab">记忆集</button></nav>
     <div class="headActions">
       <div class="searchShell" role="search">
@@ -979,6 +1009,11 @@ button:not(:disabled):hover svg{filter:drop-shadow(0 0 4px rgba(var(--rc,215,220
     <div class="meter" aria-hidden="true"><i id="meterBar"></i></div>
     <p id="storeDetail"></p>
     <button class="btn sm" id="persistBtn" hidden>申请长期保存</button>
+  </div>
+  <div class="section" id="installSection">
+    <h3 id="installTitle">Install as an app</h3>
+    <p id="installText"></p>
+    <div class="actions"><button class="btn" id="installBtn" type="button" hidden>Install app</button></div>
   </div>
   <div class="section">
     <h3>备份与恢复</h3>
@@ -1210,6 +1245,45 @@ return {FIG, render, keys:['qinglong', 'xuanwu', 'baihu', 'zhuque']};
 window.__DEMO_PHOTOS = {"lantern": "assets/demo/lantern.jpg", "boat": "assets/demo/boat.jpg", "snow": "assets/demo/snow.jpg", "moon": "assets/demo/moon.jpg", "mist": "assets/demo/mist.jpg", "dusk": "assets/demo/dusk.jpg", "clouds": "assets/demo/clouds.jpg", "window": "assets/demo/window.jpg", "alley": "assets/demo/alley.jpg", "lake": "assets/demo/lake.jpg", "rain": "assets/demo/rain.jpg", "path": "assets/demo/path.jpg"};
 </script>
 <script>
+/* ---------- v17 · English / 中文 ---------- */
+const LANG_KEY = 'xingcang-lang';
+let LANG = (() => { try{ const v = localStorage.getItem(LANG_KEY); return v === 'zh' || v === 'en' ? v : 'en'; }catch{ return 'en'; } })();
+const L = (zh, en) => LANG === 'en' ? en : zh;
+const I18N_STATIC = {"「示例星图」与「我的星图」完全分开：示例里的 12 张图片由 AI 生成（仿摄影风格，非真实拍摄，不对应真实事件），随页面离线打包，不能编辑、不会进入备份。「我的星图」只显示你自己的照片，保存在本机。": "The Demo Atlas (示例星图) is completely separate from My Atlas (我的星图). Its 12 images are AI-generated (photo-style, not real photographs, no real events), bundled with the page for offline use, cannot be edited and are never backed up. My Atlas shows only your own photos, stored on this device.", "一段回忆，一颗星": "One memory, one star", "一段回忆，一颗星：星星均匀散布在天球上，四象神兽的发光剪影与二十八宿星线随星图一起转动。": "One memory, one star: stars spread evenly over the celestial sphere, while the glowing Four Symbols (四象) and the lines of the 28 Lunar Mansions (二十八宿) turn with the atlas.", "上一颗 / 下一颗星星": "Previous / next star", "今日": "Today", "从备份恢复": "Restore from backup", "从相册导入": "Choose photo", "保留": "Keep", "全部回忆": "All memories", "关闭查找、面板或对话框": "Close search, panel or dialog", "冬 · 玄武": "Winter · Black Tortoise 玄武", "减少动画": "Reduce motion", "删除": "Delete", "删除这段回忆？": "Delete this memory?", "取消": "Cancel", "回到初始视角": "Reset view", "回忆": "Memories", "回忆列表": "Memory list", "回忆笔记（可选）": "Note (optional)", "备份与恢复": "Backup & restore", "备份文件包含你的全部照片与笔记（不含示例），可在其它设备或完整版中恢复。重复的回忆会自动合并，保留较新的版本。": "A backup contains all your photos and notes (demos excluded) and can be restored on another device or in the app. Duplicate memories are merged automatically, keeping the newer version.", "夏 · 朱雀": "Summer · Vermilion Bird 朱雀", "寻星": "Random", "导出备份": "Export backup", "我的星图": "My Atlas", "打开选中星星的详情": "Open the selected star", "拍下这一刻": "Capture this moment", "拍照": "Camera", "拖入一张照片，或：": "Drop a photo here, or:", "拖动旋转 · 滚轮缩放 · [ ] 切换": "Drag to rotate · scroll to zoom · [ ] to switch", "按公历": "Gregorian", "按农历": "Lunar", "收藏一刻": "Keep a moment", "收藏第一刻": "Keep your first moment", "收藏第一张照片，它会成为这里的第一颗星；之后每一段回忆都会多一颗。": "Save your first photo and it becomes the first star here; every memory after that adds one more.", "收进星图": "Add to atlas", "放大 / 缩小": "Zoom in / out", "数据": "Data", "数据与设置": "Data & settings", "方向键旋转星图，加号减号缩放，0 复位；左右方括号切换星星，回车查看详情。": "Arrow keys rotate the atlas, + and − zoom, 0 resets; [ and ] switch stars, Enter opens details.", "旋转星图（按住 Shift 更快）": "Rotate the atlas (hold Shift for faster)", "日期": "Date", "星图": "Atlas", "星图说明": "About the atlas", "星图说明与快捷键": "About the atlas & shortcuts", "星图连线与坐标为记忆而设计的示意，并非真实天象。": "Lines and positions are drawn for memories and are illustrative, not the real sky.", "星藏": "Lunar Atlas", "LUNAR ATLAS": "星藏 · XĪNGCÁNG", "春 · 青龙": "Spring · Azure Dragon 青龙", "显示": "Show", "本机存储": "Storage on this device", "查找": "Search", "查找回忆，↓ 进入结果": "Search memories, ↓ to enter results", "标题（可选）": "Title (optional)", "正在检查…": "Checking…", "每一段回忆是一颗星。星星按收藏顺序均匀分布在整个球面上（包括两极），每颗星都有固定的位置：新增回忆不会挪动已有的星，删除后再撤销也会回到原处。背景天空中的四象神兽是汉代瓦当风格的发光剪影，伴有云气纹，二十八宿以星线和宿名标出，随星图一起转动；颜色对应四季：青龙春、朱雀夏、白虎秋、玄武冬。": "Each memory is a star. Stars are spread evenly over the whole sphere (poles included) in the order you add them, and every star keeps a fixed place: new memories never move existing stars, and an undone deletion returns a star to the same spot. In the sky behind, the Four Symbols (四象) are glowing silhouettes in the style of Han dynasty roof-tile ends (瓦当) with cloud scrolls (云气纹); the 28 Lunar Mansions (二十八宿) are drawn as star lines with their names, and everything turns with the atlas. Colours follow the seasons: Azure Dragon 青龙 spring, Vermilion Bird 朱雀 summer, White Tiger 白虎 autumn, Black Tortoise 玄武 winter.", "申请长期保存": "Request persistent storage", "看看示例星图": "See the demo atlas", "示例星图": "Demo Atlas", "示例星图（12 个 AI 生成示例，与我的星图分开）": "Demo Atlas (12 AI-generated samples, separate from My Atlas)", "秋 · 白虎": "Autumn · White Tiger 白虎", "编辑选中的回忆": "Edit the selected memory", "记忆集": "Archive", "详情": "Details", "这片星空还空着。": "This sky is still empty.", "键盘操作": "Keyboard", "随机寻星": "Random star", "三维记忆星图": "3D memory atlas", "下拉关闭面板": "Pull down to close the panel", "主导航": "Main navigation", "关闭": "Close", "关闭面板": "Close panel", "农历年": "Lunar year", "农历日": "Lunar day", "农历月": "Lunar month", "切换星图": "Switch atlas", "四象配色：神兽与二十八宿": "Four Symbols colours: guardians and the 28 Lunar Mansions", "回忆详情与列表": "Memory details and list", "复位（0）": "Reset (0)", "待保存的照片预览": "Preview of the photo to save", "快捷操作": "Quick actions", "收藏一刻（N）": "Keep a moment (N)", "放大": "Zoom in", "放大（+）": "Zoom in (+)", "日期输入方式": "Date input", "星图操作": "Atlas controls", "星图视角": "Atlas view", "星藏 Lunar Atlas 首页": "Lunar Atlas 星藏 home", "查找回忆": "Search memories", "查找结果": "Search results", "标题、农历、公历、天区…": "Title, lunar date, date, sector…", "给这一刻起个名字": "Give this moment a name", "缩小": "Zoom out", "缩小（−）": "Zoom out (−)", "那天发生了什么？": "What happened that day?", "面板内容": "Panel content"};
+const I18N_NODES = [];
+(() => {
+  const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {acceptNode:n => n.parentElement && !n.parentElement.closest('script,style') && I18N_STATIC[n.data.trim()] ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP});
+  for (let n; (n = w.nextNode());) I18N_NODES.push({n, zh:n.data});
+  for (const e of document.body.querySelectorAll('[aria-label],[title],[placeholder],[alt]')) for (const at of ['aria-label', 'title', 'placeholder', 'alt']){ const v = e.getAttribute(at); if (v && I18N_STATIC[v]) I18N_NODES.push({e, at, zh:v}); }
+})();
+function applyStatic(){
+  for (const r of I18N_NODES){
+    if (r.n){ const t = r.zh.trim(); r.n.data = LANG === 'en' ? r.zh.replace(t, I18N_STATIC[t]) : r.zh; }
+    else r.e.setAttribute(r.at, LANG === 'en' ? I18N_STATIC[r.zh] : r.zh);
+  }
+  document.documentElement.lang = L('zh-CN', 'en');
+  document.title = L('星藏 · Lunar Atlas', 'Lunar Atlas · 星藏');
+  for (const b of document.querySelectorAll('.langSwitch [data-lang]')) b.setAttribute('aria-pressed', String(b.dataset.lang === LANG));
+}
+const ORD = n => n + (n%10 === 1 && n%100 !== 11 ? 'st' : n%10 === 2 && n%100 !== 12 ? 'nd' : n%10 === 3 && n%100 !== 13 ? 'rd' : 'th');
+const ZODIAC_EN = ['Rat', 'Ox', 'Tiger', 'Rabbit', 'Dragon', 'Snake', 'Horse', 'Goat', 'Monkey', 'Rooster', 'Dog', 'Pig'];
+const STEM_PY = ['Jiǎ', 'Yǐ', 'Bǐng', 'Dīng', 'Wù', 'Jǐ', 'Gēng', 'Xīn', 'Rén', 'Guǐ'], BRANCH_PY = ['zǐ', 'chǒu', 'yín', 'mǎo', 'chén', 'sì', 'wǔ', 'wèi', 'shēn', 'yǒu', 'xū', 'hài'];
+const SECTOR_EN = {'青龙':{name:'Azure Dragon', dir:'East', season:'Spring', months:'months 1–3'}, '朱雀':{name:'Vermilion Bird', dir:'South', season:'Summer', months:'months 4–6'}, '白虎':{name:'White Tiger', dir:'West', season:'Autumn', months:'months 7–9'}, '玄武':{name:'Black Tortoise', dir:'North', season:'Winter', months:'months 10–12'}};
+const XIU_EN = {'角':'Horn', '亢':'Neck', '氐':'Root', '房':'Room', '心':'Heart', '尾':'Tail', '箕':'Winnowing Basket', '斗':'Dipper', '牛':'Ox', '女':'Girl', '虚':'Emptiness', '危':'Rooftop', '室':'Encampment', '壁':'Wall', '奎':'Legs', '娄':'Bond', '胃':'Stomach', '昴':'Hairy Head', '毕':'Net', '觜':'Turtle Beak', '参':'Three Stars', '井':'Well', '鬼':'Ghost', '柳':'Willow', '星':'Star', '张':'Extended Net', '翼':'Wings', '轸':'Chariot'};
+const pyYear = yn => (STEM_PY['甲乙丙丁戊己庚辛壬癸'.indexOf(yn[0])] || '') + (BRANCH_PY['子丑寅卯辰巳午未申酉戌亥'.indexOf(yn[1])] || '');
+const zodiacEn = z => ZODIAC_EN['鼠牛虎兔龙蛇马羊猴鸡狗猪'.indexOf(z)] || z;
+const sectorName = s => L(s.name, `${SECTOR_EN[s.name].name} ${s.name}`);
+const sectorLine = s => L(`${s.name} · ${s.dir}方 · ${s.season}`, `${SECTOR_EN[s.name].name} ${s.name} · ${SECTOR_EN[s.name].dir} · ${SECTOR_EN[s.name].season}`);
+const lunarMD = l => L(l.monthName + l.dayName, `${l.leap ? 'leap ' : ''}${ORD(l.month)} month, day ${l.day}`);
+const lunarText = l => L(l.text, `${l.yearName} ${pyYear(l.yearName)} · ${lunarMD(l)}`);
+const lunarFull = l => L(`${l.yearName}年（${l.zodiac}年）${l.monthName}${l.dayName}${l.leap ? ' · 闰月' : ''}`, `${l.monthName}${l.dayName} · ${lunarMD(l)} · ${l.yearName} ${pyYear(l.yearName)}, Year of the ${zodiacEn(l.zodiac)}`);
+const groupLabel = g => L(g, (([d, n]) => `${SECTOR_EN[n].dir} · ${SECTOR_EN[n].name} ${n}`)(g.split(' · ').map(x => x.replace('方', ''))));
+const xiuLabel = n => L(n, `${n} ${XIU_EN[n] || ''}`);
+function enTokens(m){
+  const l = m.lunar, [y, mo, d] = m.date.split('-').map(Number), dt = new Date(y, mo - 1, d), se = SECTOR_EN[l.sector.name];
+  return [dt.toLocaleDateString('en-US', {month:'long', day:'numeric', year:'numeric'}), dt.toLocaleDateString('en-US', {month:'short', day:'numeric'}), `${ORD(l.month)} month day ${l.day}`, `month ${l.month} day ${l.day}`, `${l.month}/${l.day}`, zodiacEn(l.zodiac), pyYear(l.yearName), se.name, se.season, se.dir, m.demo ? 'demo sample ai' : 'mine'];
+}
+
 {
 'use strict';
 const $ = id => document.getElementById(id);
@@ -1296,7 +1370,7 @@ function lunarDate(iso){
   lunarCache.set(iso, result);
   return result;
 }
-function solarText(iso){ const [y,m,d] = iso.split('-').map(Number); const w = new Date(y, m-1, d).getDay(); return `${y}年${m}月${d}日 星期${WEEK[w]}`; }
+function solarText(iso){ const [y,m,d] = iso.split('-').map(Number); const w = new Date(y, m-1, d).getDay(); return LANG === 'en' ? new Date(y, m-1, d).toLocaleDateString('en-US', {weekday:'short', year:'numeric', month:'short', day:'numeric'}) : `${y}年${m}月${d}日 星期${WEEK[w]}`; }
 function solarShort(iso){ const [y,m,d] = iso.split('-').map(Number); return `${y}.${m}.${d}`; }
 const yearTables = new Map();
 function lunarYearTable(Y){
@@ -1330,7 +1404,10 @@ const DEMOS = [
   ['2026-05-24','夏初的水面','荷花刚开，湖上只剩一点风。','lake'],
   ['2026-07-28','雨中的石桥','等雨时，有人撑着伞走过石桥。','rain'],
   ['2026-10-16','月下归途','沿着山路一盏盏的灯，走回住处。','path']
-].map(([date,title,note,theme], i) => ({id:'demo-' + i, slot:i, date, title, note, theme, demo:true}));
+].map(([date,title,note,theme], i) => ({id:'demo-' + i, slot:i, date, title, note, theme, demo:true, zh:[title, note]}));
+const DEMO_EN = {"lantern": ["Lanterns at Mid-Autumn", "Mid-Autumn night (中秋): lanterns glow all the way down the old street, and the flagstones are still wet."], "boat": ["Dragon Boats by the River", "Dragon Boat Festival (端午): the boats surge across the water, drums and spray rushing toward us."], "snow": ["First Snow of the New Year", "Spring Festival (春节) morning: snow settles on the lintel, and the 福 blessing and the plum blossoms glow red."], "moon": ["A Letter on a Winter Night", "On the way home, snow weighed down the branches; I looked up at the moon for a while."], "mist": ["Mist in the Mountains", "Around Qingming (清明), mist slowly drifts apart among the stone peaks."], "dusk": ["Qixi Sunset", "Qixi (七夕) evening: the river mirrors the lights on both banks as a small boat glides past."], "clouds": ["Climbing High at Chongyang", "Double Ninth Festival (重阳): by the time we reached the summit, a sea of clouds lay beneath the pines."], "window": ["A Small Window at Winter Solstice", "Winter Solstice (冬至): dark comes early; a pot of hot tea under the lamp, the window lit all evening."], "alley": ["Lantern Festival Lane", "Lantern Festival (元宵): lantern light falls on the damp bluestone paving."], "lake": ["Early Summer on the Water", "The lotus has just opened; only a breath of wind is left on the lake."], "rain": ["Stone Bridge in the Rain", "Waiting out the rain, someone with an umbrella crossed the stone bridge."], "path": ["Home by Moonlight", "Following the lamps one by one along the mountain path back to where we stayed."]};
+function demoText(list){ for (const d of list) if (d.demo && d.zh){ const en = DEMO_EN[d.theme]; d.title = LANG === 'en' && en ? en[0] : d.zh[0]; d.note = LANG === 'en' && en ? en[1] : d.zh[1]; } }
+demoText(DEMOS);
 function sampleImage(theme){ return (window.__DEMO_PHOTOS || {})[theme] || ''; }
 
 /* ---------- memories ---------- */
@@ -1393,9 +1470,9 @@ function idb(store, mode, fn){
 }
 function saveError(err){
   const name = err?.name || '';
-  if (name === 'QuotaExceededError' || /quota/i.test(err?.message || '')) return '本机存储空间已满，这张照片没有保存。可以先在「数据」中导出备份，再删除部分回忆或清理浏览器空间。';
-  if (name === 'InvalidStateError') return '存储连接已断开（可能在其它标签页升级了星藏），请刷新后重试。照片尚未保存。';
-  return '保存失败' + (name ? '（' + name + '）' : '') + '，照片尚未写入本机，请重试或先导出备份。';
+  if (name === 'QuotaExceededError' || /quota/i.test(err?.message || '')) return L('本机存储空间已满，这张照片没有保存。可以先在「数据」中导出备份，再删除部分回忆或清理浏览器空间。', 'Storage on this device is full, so this photo was not saved. Export a backup under Data first, then delete some memories or free up browser storage.');
+  if (name === 'InvalidStateError') return L('存储连接已断开（可能在其它标签页升级了星藏），请刷新后重试。照片尚未保存。', 'The storage connection was closed (Lunar Atlas may have been updated in another tab). Refresh and try again. The photo has not been saved.');
+  return L('保存失败' + (name ? '（' + name + '）' : '') + '，照片尚未写入本机，请重试或先导出备份。', 'Save failed' + (name ? ' (' + name + ')' : '') + '. The photo was not written to this device; try again or export a backup first.');
 }
 
 /* ---------- UI helpers ---------- */
@@ -1409,31 +1486,31 @@ function notify(msg, action){
 }
 function announce(msg){ $('announce').textContent = ''; setTimeout(() => { $('announce').textContent = msg; }, 30); }
 function thumb(item, eager){ const i = el('img'); i.src = imageUrl(item); i.alt = item.title; i.loading = eager ? 'eager' : 'lazy'; i.decoding = 'async'; return i; }
-function badgeFor(item, short){ return item.demo ? el('span','badge demo', short ? 'AI 示例' : 'AI 生成示例') : item.temp ? el('span','badge temp','未长期保存') : el('span','badge mine','我的'); }
+function badgeFor(item, short){ return item.demo ? el('span','badge demo', short ? L('AI 示例', 'AI demo') : L('AI 生成示例', 'AI-generated demo')) : item.temp ? el('span','badge temp',L('未长期保存', 'Not saved')) : el('span','badge mine',L('我的', 'Mine')); }
 
 /* ---------- render ---------- */
 function renderDetail(){
   const box = $('detail'); box.replaceChildren();
   const s = selected();
-  if (!s){ box.append(el('p','empty', allItems().length ? '点一颗星星，打开那一天。' : '还没有星星。点「收藏一刻」，放进第一颗。')); return; }
-  const head = el('div','cardHead'); const x = el('button','btn icon ghost detailClose'); x.type = 'button'; x.setAttribute('aria-label','收起照片'); x.title = '收起（照片飞回星星）'; x.innerHTML = '<svg class="i" aria-hidden="true"><use href="#i-close"/></svg>'; x.onclick = flyClose; head.append(el('h2','','星中记忆'), badgeFor(s), x);
-  const photo = el('div','photo'); photo.append(thumb(s, true)); if (s.demo) photo.append(el('span','photoTag','AI 生成 · 非真实拍摄'));
+  if (!s){ box.append(el('p','empty', allItems().length ? L('点一颗星星，打开那一天。', 'Tap a star to open that day.') : L('还没有星星。点「收藏一刻」，放进第一颗。', 'No stars yet. Tap “Keep a moment” to add the first one.'))); return; }
+  const head = el('div','cardHead'); const x = el('button','btn icon ghost detailClose'); x.type = 'button'; x.setAttribute('aria-label',L('收起照片', 'Close photo')); x.title = L('收起（照片飞回星星）', 'Close (the photo flies back to its star)'); x.innerHTML = '<svg class="i" aria-hidden="true"><use href="#i-close"/></svg>'; x.onclick = flyClose; head.append(el('h2','',L('星中记忆', 'Memory in the stars')), badgeFor(s), x);
+  const photo = el('div','photo'); photo.append(thumb(s, true)); if (s.demo) photo.append(el('span','photoTag',L('AI 生成 · 非真实拍摄', 'AI-generated · not a real photo')));
   const info = el('div','details');
-  info.append(el('p','lunarBig', s.lunar.text), el('h3','', s.title));
+  info.append(el('p','lunarBig', lunarText(s.lunar)), el('h3','', s.title));
   const dl = el('dl','compare');
-  const pairs = [['公历', solarText(s.date)], ['农历', `${s.lunar.yearName}年（${s.lunar.zodiac}年）${s.lunar.monthName}${s.lunar.dayName}${s.lunar.leap ? ' · 闰月' : ''}`], ['天区', `${s.lunar.sector.name} · ${s.lunar.sector.dir}方 · ${s.lunar.sector.season}`]];
+  const pairs = [[L('公历', 'Date'), solarText(s.date)], [L('农历', 'Lunar'), lunarFull(s.lunar)], [L('天区', 'Sector'), sectorLine(s.lunar.sector)]];
   for (const [k,v] of pairs){ dl.append(el('dt','',k), el('dd','',v)); }
   info.append(dl);
   if (s.note) info.append(el('p','note', s.note));
   const act = el('div','actions');
-  const locate = el('button','btn sm','在星图中定位'); locate.type = 'button'; locate.onclick = () => { focusStar(s); closeSheet(); $('space').focus(); };
+  const locate = el('button','btn sm',L('在星图中定位', 'Locate in atlas')); locate.type = 'button'; locate.onclick = () => { focusStar(s); closeSheet(); $('space').focus(); };
   act.append(locate);
-  if (s.demo){ info.append(act, el('p','demoNote','这是 AI 生成的示例场景（仿摄影风格，非真实拍摄），用来展示星图效果；不能编辑，也不会进入备份。可在「数据」中隐藏示例。')); }
+  if (s.demo){ info.append(act, el('p','demoNote',L('这是 AI 生成的示例场景（仿摄影风格，非真实拍摄），用来展示星图效果；不能编辑，也不会进入备份。可在「数据」中隐藏示例。', 'This is an AI-generated sample scene (photo-style, not a real photograph) that shows how the atlas works. It cannot be edited and is never backed up. You can hide demos under Data.'))); }
   else {
-    const edit = el('button','btn sm','编辑'); edit.type = 'button'; edit.onclick = () => openForm(s);
-    const del = el('button','btn sm danger','删除'); del.type = 'button'; del.onclick = () => askDelete(s);
+    const edit = el('button','btn sm',L('编辑', 'Edit')); edit.type = 'button'; edit.onclick = () => openForm(s);
+    const del = el('button','btn sm danger',L('删除', 'Delete')); del.type = 'button'; del.onclick = () => askDelete(s);
     act.append(edit, del); info.append(act);
-    if (s.temp) info.append(el('p','hint warn','这段回忆只存在于当前页面：此环境无法长期保存，关闭前请到「数据」导出备份。'));
+    if (s.temp) info.append(el('p','hint warn',L('这段回忆只存在于当前页面：此环境无法长期保存，关闭前请到「数据」导出备份。', 'This memory exists only in this page: storage is unavailable here, so export a backup under Data before closing.')));
   }
   box.append(head, photo, info);
 }
@@ -1441,28 +1518,28 @@ function makeRow(item, inResults){
   const b = el('button','row'); b.type = 'button';
   if (inResults) b.setAttribute('role','option');
   if (item.id === selectedId) b.setAttribute('aria-current','true');
-  const t = el('span','t'); t.append(el('strong','', item.title), el('small','', item.lunar.monthName + item.lunar.dayName + ' · ' + solarShort(item.date) + (item.demo ? ' · AI 示例' : '')));
+  const t = el('span','t'); t.append(el('strong','', item.title), el('small','', lunarMD(item.lunar) + ' · ' + solarShort(item.date) + (item.demo ? L(' · AI 示例', ' · AI demo') : '')));
   b.append(thumb(item), t, el('span','dot ' + (item.demo ? 'demo' : 'mine')));
-  b.setAttribute('aria-label', `${item.title}，${item.lunar.text}，公历${solarText(item.date)}${item.demo ? '，AI 生成示例' : ''}`);
+  b.setAttribute('aria-label', L(`${item.title}，${item.lunar.text}，公历${solarText(item.date)}${item.demo ? '，AI 生成示例' : ''}`, `${item.title}, ${lunarText(item.lunar)}, ${solarText(item.date)}${item.demo ? ', AI-generated demo' : ''}`));
   b.addEventListener('click', () => { choose(item, {focus:true, open:true, fly:true}); if (inResults) closeSearch(); });
   return b;
 }
 function renderList(){
   const items = filtered();
-  $('count').textContent = ui.mode === 'demo' ? `${demoItems.length} 个 AI 示例` : mine.length + ' 颗我的星' + (mine.some(m => m.temp) ? ' · 未保存' : '');
-  $('rows').replaceChildren(...(items.length ? items.map(i => makeRow(i)) : [el('p','empty', '还没有自己的回忆。收藏第一刻，或切换到「示例星图」看看。')]));
+  $('count').textContent = ui.mode === 'demo' ? L(`${demoItems.length} 个 AI 示例`, `${demoItems.length} AI demos`) : L(mine.length + ' 颗我的星', mine.length + (mine.length === 1 ? ' star of mine' : ' stars of mine')) + (mine.some(m => m.temp) ? L(' · 未保存', ' · not saved') : '');
+  $('rows').replaceChildren(...(items.length ? items.map(i => makeRow(i)) : [el('p','empty', L('还没有自己的回忆。收藏第一刻，或切换到「示例星图」看看。', 'No memories of your own yet. Keep your first moment, or switch to the Demo Atlas to look around.'))]));
   for (const c of document.querySelectorAll('[data-mode]')) c.setAttribute('aria-pressed', String(c.dataset.mode === ui.mode));
-  $('skyTitle').textContent = ui.mode === 'demo' ? '示例星图' : '我的星图';
-  $('skySub').textContent = ui.mode === 'demo' ? `${demoItems.length} 颗 · AI 生成示例，非真实记录` : (mine.length ? `${mine.length} 颗星 · 一段回忆，一颗星` : '一段回忆，一颗星');
+  $('skyTitle').textContent = ui.mode === 'demo' ? L('示例星图', 'Demo Atlas') : L('我的星图', 'My Atlas');
+  $('skySub').textContent = ui.mode === 'demo' ? L(`${demoItems.length} 颗 · AI 生成示例，非真实记录`, `${demoItems.length} stars · AI-generated samples, not real records`) : (mine.length ? L(`${mine.length} 颗星 · 一段回忆，一颗星`, `${mine.length} ${mine.length === 1 ? 'star' : 'stars'} · one memory, one star`) : L('一段回忆，一颗星', 'One memory, one star'));
   $('skyEmpty').hidden = allItems().length > 0 || (ui.mode === 'mine' && env.persist === null);
   if (ui.page === 'archive') renderArchive(items);
   placeLenses();
 }
 function renderArchive(items){
   const body = $('archiveBody'); body.replaceChildren();
-  if (!items.length){ body.append(el('p','empty','没有可显示的回忆。')); return; }
+  if (!items.length){ body.append(el('p','empty',L('没有可显示的回忆。', 'No memories to show.'))); return; }
   const groups = new Map();
-  for (const m of items){ const k = (m.demo ? 'AI 示例 · ' : '') + m.lunar.yearName + '年（' + m.lunar.year + '）'; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(m); }
+  for (const m of items){ const k = (m.demo ? L('AI 示例 · ', 'AI demos · ') : '') + L(m.lunar.yearName + '年（' + m.lunar.year + '）', `${m.lunar.yearName} ${pyYear(m.lunar.yearName)} year (${m.lunar.year})`); if (!groups.has(k)) groups.set(k, []); groups.get(k).push(m); }
   for (const [k, list] of groups){
     body.append(el('h2','yearHead', k));
     const g = el('div','grid');
@@ -1488,8 +1565,8 @@ function setPage(page){
   document.body.dataset.page = page;
   if (page === 'archive' && (changed || !pageReady)) archiveStagger = true;
   if (changed && pageReady && motionOK()){ const sec = $(page); sec.getAnimations().forEach(a => a.cancel()); sec.animate([{opacity:0, transform:'translateY(12px)'},{opacity:1, transform:'none'}], {duration:340, easing:'cubic-bezier(.2,.8,.2,1)'}); }
-  $('pageTitle').textContent = page === 'atlas' ? '我的星图' : '我的记忆集';
-  $('subhead').textContent = page === 'atlas' ? '一段回忆，一颗星：星星均匀散布在天球上，四象神兽的发光剪影与二十八宿星线随星图一起转动。' : '按农历年份翻看收藏在星图里的时刻。';
+  $('pageTitle').textContent = page === 'atlas' ? L('我的星图', 'My Atlas') : L('我的记忆集', 'My Archive');
+  $('subhead').textContent = page === 'atlas' ? L('一段回忆，一颗星：星星均匀散布在天球上，四象神兽的发光剪影与二十八宿星线随星图一起转动。', I18N_STATIC['一段回忆，一颗星：星星均匀散布在天球上，四象神兽的发光剪影与二十八宿星线随星图一起转动。']) : L('按农历年份翻看收藏在星图里的时刻。', 'Browse the moments kept in your atlas by lunar year.');
   for (const [b, on] of [[$('atlasTab'), page === 'atlas'], [$('archiveTab'), page === 'archive']]) on ? b.setAttribute('aria-current','page') : b.removeAttribute('aria-current');
   if (page !== 'atlas') closeSheet();
   window.scrollTo(0, 0);
@@ -1502,7 +1579,7 @@ function choose(item, {focus = false, open = false, fly = false} = {}){
   if (item && ui.page !== 'atlas') setPage('atlas');
   if (item && focus) focusStar(item);
   renderDetail(); renderList(); requestFrame();
-  if (item){ announce(`已选中：${item.title}，${item.lunar.text}，公历${solarText(item.date)}${item.demo ? '，示例' : ''}`); if (open) openSheet('detail', {pop:fly}); if (fly) flyOpen(item, from); }
+  if (item){ announce(L(`已选中：${item.title}，${item.lunar.text}，公历${solarText(item.date)}${item.demo ? '，示例' : ''}`, `Selected: ${item.title}, ${lunarText(item.lunar)}, ${solarText(item.date)}${item.demo ? ', demo' : ''}`)); if (open) openSheet('detail', {pop:fly}); if (fly) flyOpen(item, from); }
 }
 
 /* ---------- mobile sheet ---------- */
@@ -1546,7 +1623,7 @@ function searchItems(q){
   return sorted(allItems()).filter(m => {
     const l = m.lunar, [y, mo, d] = m.date.split('-').map(Number);
     const hay = [m.title, m.note, m.date, l.text, l.yearName, l.zodiac + '年', l.monthName + l.dayName, (l.leap ? '闰' : '') + l.month + '月' + l.day, l.sector.name, l.sector.season, `${y}年${mo}月${d}日`, `${mo}月${d}日`, `${y}.${mo}.${d}`, m.demo ? '示例 AI 生成' : '我的',
-      l.month === 11 ? '十一月' + l.dayName : '', l.month === 12 ? '十二月' + l.dayName : ''];
+      l.month === 11 ? '十一月' + l.dayName : '', l.month === 12 ? '十二月' + l.dayName : '', ...enTokens(m)];
     return q.split(/\s+/).every(term => hay.some(v => v && norm(v).includes(norm(term))));
   });
 }
@@ -1555,7 +1632,7 @@ function renderSearch(){
   if (!q.trim()){ closeSearch(true); return; }
   const items = searchItems(q);
   $('results').hidden = false; $('search').setAttribute('aria-expanded','true');
-  $('results').replaceChildren(...(items.length ? items.slice(0, 30).map(i => makeRow(i, true)) : [el('p','empty','没有找到。可以试试「八月十五」「2026年9月」「白虎」或标题里的词。')]));
+  $('results').replaceChildren(...(items.length ? items.slice(0, 30).map(i => makeRow(i, true)) : [el('p','empty',L('没有找到。可以试试「八月十五」「2026年9月」「白虎」或标题里的词。', 'Nothing found. Try “8th month day 15”, “September 2026”, “White Tiger” or a word from a title.'))]));
 }
 function closeSearch(keepOpen){ $('results').hidden = true; $('search').setAttribute('aria-expanded','false'); if (!keepOpen){ document.body.classList.remove('searching'); $('dockSearch').setAttribute('aria-pressed','false'); } }
 $('search').addEventListener('input', renderSearch);
@@ -1653,7 +1730,7 @@ function draw(time){
     if (active && f > .35 && !(peekItem && peekItem.id === item.id)){
       ctx.font = '500 13px "PingFang SC","Noto Sans SC",system-ui,sans-serif'; ctx.textAlign = 'left';
       const title = item.title.length > 12 ? item.title.slice(0, 12) + '…' : item.title;
-      const text = title + ' · ' + item.lunar.monthName + item.lunar.dayName + (item.demo ? ' · AI 示例' : '');
+      const text = title + ' · ' + lunarMD(item.lunar) + (item.demo ? L(' · AI 示例', ' · AI demo') : '');
       const tw = ctx.measureText(text).width;
       const lx = clamp(p.x + 12, 4, W - tw - 20), ly = clamp(p.y - 22, 8, H - 30);
       ctx.fillStyle = 'rgba(16,17,20,.82)'; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(lx, ly, tw + 16, 26, 7) : ctx.rect(lx, ly, tw + 16, 26); ctx.fill();
@@ -1758,7 +1835,7 @@ canvas.addEventListener('keydown', e => {
   }
 });
 canvas.addEventListener('blur', () => hidePeek());
-canvas.addEventListener('focus', () => { const s = selected(); canvas.setAttribute('aria-label', '三维记忆星图' + (s ? `，当前：${s.title}，${s.lunar.text}` : '')); });
+canvas.addEventListener('focus', () => { const s = selected(); canvas.setAttribute('aria-label', L('三维记忆星图', '3D memory atlas') + (s ? L(`，当前：${s.title}，${s.lunar.text}`, `, current: ${s.title}, ${lunarText(s.lunar)}`) : '')); });
 $('zoomIn').onclick = () => zoomBy(1.18);
 $('zoomOut').onclick = () => zoomBy(1/1.18);
 $('resetView').onclick = () => resetView();
@@ -1779,7 +1856,7 @@ function setPicture(blob){
   if (img.dataset.url) URL.revokeObjectURL(img.dataset.url);
   const url = blob ? URL.createObjectURL(blob) : '';
   img.dataset.url = url; url ? img.src = url : img.removeAttribute('src'); img.hidden = !url;
-  $('dropText').textContent = blob ? '已选好照片。可以替换：' : '拖入一张照片，或：';
+  $('dropText').textContent = blob ? L('已选好照片。可以替换：', 'Photo selected. Replace it:') : L('拖入一张照片，或：', 'Drop a photo here, or:');
 }
 function stopCamera(){ camAttempt++; stream?.getTracks().forEach(t => t.stop()); stream = null; $('video').srcObject = null; $('video').hidden = true; $('snapBtn').hidden = true; }
 function setDateMode(mode){
@@ -1790,14 +1867,15 @@ function setDateMode(mode){
   placeLenses();
 }
 function fillSelect(sel, entries, value){ sel.replaceChildren(...entries.map(([v, label]) => { const o = el('option', '', label); o.value = v; return o; })); if (value !== undefined) sel.value = String(value); }
-(() => { const years = []; for (let y = 1901; y <= 2099; y++){ const c = ((y-4)%60+60)%60; years.push([y, `${y} · ${STEMS[c%10]}${BRANCHES[c%12]}年（${ZODIAC[c%12]}）`]); } fillSelect($('lyYear'), years); })();
+function fillYears(){ const v = $('lyYear').value; const years = []; for (let y = 1901; y <= 2099; y++){ const c = ((y-4)%60+60)%60; years.push([y, L(`${y} · ${STEMS[c%10]}${BRANCHES[c%12]}年（${ZODIAC[c%12]}）`, `${y} · ${STEMS[c%10]}${BRANCHES[c%12]} (${ZODIAC_EN[c%12]})`)]); } fillSelect($('lyYear'), years, v || undefined); }
+fillYears();
 function syncLunarSelects(iso){
   const l = lunarDate(iso); if (!l) return;
   $('lyYear').value = String(l.year);
   const table = lunarYearTable(l.year);
-  fillSelect($('lyMonth'), [...table].map(([k, v]) => [k, v.label]), l.month + (l.leap ? 'L' : ''));
+  fillSelect($('lyMonth'), [...table].map(([k, v]) => [k, L(v.label, `${/L/.test(k) ? 'Leap ' : ''}${parseInt(k, 10)} · ${v.label}`)]), l.month + (l.leap ? 'L' : ''));
   const days = table.get($('lyMonth').value)?.days || new Map();
-  fillSelect($('lyDay'), [...days.keys()].map(d => [d, lunarDate(days.get(d)).dayName]), l.day);
+  fillSelect($('lyDay'), [...days.keys()].map(d => [d, L(lunarDate(days.get(d)).dayName, `${d} · ${lunarDate(days.get(d)).dayName}`)]), l.day);
 }
 function lunarPicked(changed){
   const Y = +$('lyYear').value, table = lunarYearTable(Y);
@@ -1814,26 +1892,27 @@ function setFormDate(iso){ $('dateInput').value = iso; if (dateMode === 'lunar')
 function updateConvert(){
   const iso = $('dateInput').value, l = lunarDate(iso), box = $('convert');
   box.replaceChildren();
-  if (!l){ box.textContent = '请选择 1901 至 2099 年之间的日期。'; return; }
-  box.append('公历 ', el('b','', solarText(iso)), el('br'), '农历 ', el('b','', `${l.yearName}年（${l.zodiac}）${l.monthName}${l.dayName}`), ` · 落在${l.sector.name}天区（${l.sector.dir}方·${l.sector.season}）`);
+  if (!l){ box.textContent = L('请选择 1901 至 2099 年之间的日期。', 'Choose a date between 1901 and 2099.'); return; }
+  if (LANG === 'en') box.append('Date ', el('b','', solarText(iso)), el('br'), 'Lunar ', el('b','', lunarFull(l)), ` · in the ${sectorName(l.sector)} sector (${SECTOR_EN[l.sector.name].dir} · ${SECTOR_EN[l.sector.name].season})`);
+  else box.append('公历 ', el('b','', solarText(iso)), el('br'), '农历 ', el('b','', `${l.yearName}年（${l.zodiac}）${l.monthName}${l.dayName}`), ` · 落在${l.sector.name}天区（${l.sector.dir}方·${l.sector.season}）`);
 }
 $('dateInput').addEventListener('input', () => { updateConvert(); saveDraft(); });
 function updateHints(){
   const ch = $('cameraHint');
   if (Native){ ch.hidden = true; }
-  else if (!env.camera){ ch.hidden = false; ch.textContent = '当前预览不允许网页直接打开相机：点「拍照」会改用系统相机（手机）或文件选择，也可以从相册导入。'; }
+  else if (!env.camera){ ch.hidden = false; ch.textContent = L('当前预览不允许网页直接打开相机：点「拍照」会改用系统相机（手机）或文件选择，也可以从相册导入。', 'This page cannot open the camera directly here: “Camera” falls back to the system camera (phone) or a file picker, or you can choose a photo.'); }
   else ch.hidden = true;
   const sh = $('saveHint');
-  if (env.persist === false){ sh.hidden = false; sh.className = 'hint warn'; sh.textContent = '此环境无法长期保存照片：收藏只保留到关闭页面，请记得在「数据」中导出备份。'; }
-  else if (env.persist === null){ sh.hidden = false; sh.className = 'hint'; sh.textContent = '正在连接本机存储…'; }
+  if (env.persist === false){ sh.hidden = false; sh.className = 'hint warn'; sh.textContent = L('此环境无法长期保存照片：收藏只保留到关闭页面，请记得在「数据」中导出备份。', 'Photos cannot be stored permanently here: memories last until the page closes, so remember to export a backup under Data.'); }
+  else if (env.persist === null){ sh.hidden = false; sh.className = 'hint'; sh.textContent = L('正在连接本机存储…', 'Connecting to storage on this device…'); }
   else sh.hidden = true;
 }
 function openForm(item, draft, originEl){
   formOrigin = originEl || document.activeElement?.closest?.('button') || null;
   editing = item && !item.demo ? item : null;
   $('memoryForm').reset(); showIssue(''); stopCamera();
-  $('formTitle').textContent = editing ? '编辑回忆' : '收藏一刻';
-  $('saveBtn').textContent = editing ? '保存修改' : '收进星图';
+  $('formTitle').textContent = editing ? L('编辑回忆', 'Edit memory') : L('收藏一刻', 'Keep a moment');
+  $('saveBtn').textContent = editing ? L('保存修改', 'Save changes') : L('收进星图', 'Add to atlas');
   setPicture(editing ? editing.blob : null);
   $('titleInput').value = editing?.title || ''; $('noteInput').value = editing?.note || '';
   const iso = editing?.date || isoDate();
@@ -1889,8 +1968,8 @@ function encodePhoto(src, w, h){
 }
 async function acceptFile(file, readDate){
   if (!file) return;
-  if (!/^image\//.test(file.type) && !/\.(jpe?g|png|webp|gif|heic|heif|avif)$/i.test(file.name)){ showIssue('这不是图片文件，请选择 JPEG、PNG、WebP 或 HEIC 照片。'); return; }
-  if (file.size > 60*1024*1024){ showIssue('这张照片超过 60 MB，太大了，请换一张或先压缩。'); return; }
+  if (!/^image\//.test(file.type) && !/\.(jpe?g|png|webp|gif|heic|heif|avif)$/i.test(file.name)){ showIssue(L('这不是图片文件，请选择 JPEG、PNG、WebP 或 HEIC 照片。', 'That is not an image. Choose a JPEG, PNG, WebP or HEIC photo.')); return; }
+  if (file.size > 60*1024*1024){ showIssue(L('这张照片超过 60 MB，太大了，请换一张或先压缩。', 'This photo is over 60 MB. Choose another one or compress it first.')); return; }
   stopCamera(); showIssue('');
   const attempt = ++fileAttempt; const url = URL.createObjectURL(file);
   try{
@@ -1899,8 +1978,8 @@ async function acceptFile(file, readDate){
     const exifDate = readDate ? jpgDate(await file.slice(0, 262144).arrayBuffer()) : null;
     if (attempt !== fileAttempt || !$('formDialog').open) return;
     setPicture(blob); saveDraftPhoto(blob); saveDraft();
-    if (exifDate){ setFormDate(exifDate); notify('已按照片拍摄日期填写：' + solarText(exifDate)); }
-  }catch{ if (attempt === fileAttempt) showIssue('无法读取这张照片（格式可能不受此浏览器支持），请试试 JPEG、PNG 或 WebP。'); }
+    if (exifDate){ setFormDate(exifDate); notify(L('已按照片拍摄日期填写：', 'Date taken from the photo: ') + solarText(exifDate)); }
+  }catch{ if (attempt === fileAttempt) showIssue(L('无法读取这张照片（格式可能不受此浏览器支持），请试试 JPEG、PNG 或 WebP。', 'This photo could not be read (the format may not be supported by this browser). Try JPEG, PNG or WebP.')); }
   finally{ URL.revokeObjectURL(url); }
 }
 function b64ToBlob(b64, type){ const bin = atob(b64); const u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return new Blob([u], {type}); }
@@ -1910,8 +1989,8 @@ async function nativePhoto(action){
     if (!r?.base64) return;
     const blob = b64ToBlob(r.base64, 'image/jpeg');
     setPicture(blob); saveDraftPhoto(blob); saveDraft();
-    if (validIso(r.date) && lunarDate(r.date)){ setFormDate(r.date); notify('已按照片拍摄日期填写：' + solarText(r.date)); }
-  }catch(e){ if (e.code !== 'cancelled') showIssue(action === 'takePhoto' ? '无法打开相机：' + e.message : '无法读取照片：' + e.message); }
+    if (validIso(r.date) && lunarDate(r.date)){ setFormDate(r.date); notify(L('已按照片拍摄日期填写：', 'Date taken from the photo: ') + solarText(r.date)); }
+  }catch(e){ if (e.code !== 'cancelled') showIssue(action === 'takePhoto' ? L('无法打开相机：', 'Cannot open the camera: ') + e.message : L('无法读取照片：', 'Cannot read the photo: ') + e.message); }
 }
 $('pickBtn').onclick = () => { if (Native) nativePhoto('pickPhoto'); else $('fileInput').click(); };
 $('fileInput').onchange = () => { const f = $('fileInput').files[0]; $('fileInput').value = ''; acceptFile(f, true); };
@@ -1930,13 +2009,13 @@ $('cameraBtn').onclick = async () => {
   }catch{
     if (attempt !== camAttempt) return;
     stopCamera(); $('photoPreview').hidden = !picture; env.camera = false; updateHints();
-    showIssue('相机权限未获允许。再点一次「拍照」会改用系统相机或文件选择。');
+    showIssue(L('相机权限未获允许。再点一次「拍照」会改用系统相机或文件选择。', 'Camera permission was not granted. Tap “Camera” again to use the system camera or a file picker.'));
   }
 };
 $('snapBtn').onclick = async () => {
   const v = $('video'); if (!v.videoWidth) return; const attempt = camAttempt;
   try{ const b = await encodePhoto(v, v.videoWidth, v.videoHeight); if (attempt !== camAttempt) return; stopCamera(); setPicture(b); saveDraftPhoto(b); setFormDate(isoDate()); }
-  catch{ showIssue('拍照失败，请重试。'); }
+  catch{ showIssue(L('拍照失败，请重试。', 'Could not take the photo. Please try again.')); }
 };
 {
   const drop = $('drop');
@@ -1955,10 +2034,10 @@ $('memoryForm').addEventListener('submit', async e => {
   if ($('saveBtn').disabled) return;
   showIssue('');
   const date = $('dateInput').value, lunar = lunarDate(date);
-  if (!picture){ showIssue('请先拍照或从相册导入一张照片。'); $('pickBtn').focus(); return; }
-  if (!lunar){ showIssue('请选择 1901 至 2099 年之间的有效日期。'); return; }
+  if (!picture){ showIssue(L('请先拍照或从相册导入一张照片。', 'Take or choose a photo first.')); $('pickBtn').focus(); return; }
+  if (!lunar){ showIssue(L('请选择 1901 至 2099 年之间的有效日期。', 'Choose a valid date between 1901 and 2099.')); return; }
   const now = new Date().toISOString();
-  const title = $('titleInput').value.trim() || lunar.monthName + lunar.dayName + '的记忆';
+  const title = $('titleInput').value.trim() || L(lunar.monthName + lunar.dayName + '的记忆', `Memory of ${lunar.monthName}${lunar.dayName} (${lunarMD(lunar)})`);
   const raw = editing ? {...rawOf(editing), date, title, note:$('noteInput').value.trim(), blob:picture, updatedAt:now}
     : {id:crypto.randomUUID?.() || Date.now() + '-' + Math.random().toString(36).slice(2), slot:freeSlot(), date, title, note:$('noteInput').value.trim(), blob:picture, createdAt:now, updatedAt:now};
   const item = prepare(raw);
@@ -1977,25 +2056,25 @@ $('memoryForm').addEventListener('submit', async e => {
   igniting.add(item.id);
   choose(item, {focus:true});
   flyToStar(item, fromRect);
-  notify(item.temp ? '已放进星图，但此环境无法长期保存——记得导出备份' : wasEdit ? '修改已保存，照片回到了星位' : '这一刻已收进星图', isMobile() ? {label:'查看', run:() => choose(byId(item.id), {open:true, fly:true})} : null);
+  notify(item.temp ? L('已放进星图，但此环境无法长期保存——记得导出备份', 'Added to the atlas, but it cannot be stored here — remember to export a backup') : wasEdit ? L('修改已保存，照片回到了星位', 'Changes saved; the photo is back in its star') : L('这一刻已收进星图', 'This moment is now in your atlas'), isMobile() ? {label:L('查看', 'View'), run:() => choose(byId(item.id), {open:true, fly:true})} : null);
   updateStorage();
 });
 
 /* ---------- delete with undo ---------- */
 let pendingDelete = null;
-function askDelete(item){ pendingDelete = item; $('confirmText').textContent = `「${item.title}」（${item.lunar.text}）和它的照片会从本机删除。删除后几秒内可以撤销。`; $('confirmDialog').showModal(); }
+function askDelete(item){ pendingDelete = item; $('confirmText').textContent = L(`「${item.title}」（${item.lunar.text}）和它的照片会从本机删除。删除后几秒内可以撤销。`, `“${item.title}” (${lunarText(item.lunar)}) and its photo will be deleted from this device. You can undo for a few seconds.`); $('confirmDialog').showModal(); }
 $('confirmNo').onclick = () => $('confirmDialog').close();
 $('confirmYes').onclick = async () => {
   const item = pendingDelete; $('confirmDialog').close(); if (!item) return;
   try{ if (!item.temp && db) await idb('memories','readwrite', s => s.delete(item.id)); }
-  catch(err){ notify('删除失败：' + (err?.name || '未知错误')); return; }
+  catch(err){ notify(L('删除失败：', 'Delete failed: ') + (err?.name || L('未知错误', 'unknown error'))); return; }
   mine = mine.filter(m => m.id !== item.id);
   if (selectedId === item.id) selectedId = null;
   renderAll(); updateStorage();
-  notify(`已删除「${item.title}」`, {label:'撤销', run: async () => {
+  notify(L(`已删除「${item.title}」`, `Deleted “${item.title}”`), {label:L('撤销', 'Undo'), run: async () => {
     if (!validSlot(item.slot) || slotTaken(item.slot, item.id)){ item.slot = freeSlot(item.id); item.position = slotVector(item.slot); }
     try{ await persistItem(item); }catch(err){ notify(saveError(err)); return; }
-    mine.push(item); choose(item, {focus:true}); notify('已恢复，星星回到了原来的位置');
+    mine.push(item); choose(item, {focus:true}); notify(L('已恢复，星星回到了原来的位置', 'Restored; the star is back in its place'));
   }});
 };
 
@@ -2003,50 +2082,50 @@ $('confirmYes').onclick = async () => {
 const mb = n => n < 1048576 ? Math.max(1, Math.round(n / 1024)) + ' KB' : (n / 1048576).toFixed(n < 10485760 ? 1 : 0) + ' MB';
 async function updateStorage(){
   const photoBytes = mine.reduce((s, m) => s + (m.blob?.size || 0), 0);
-  let status, detail = `${mine.length} 段回忆，照片约 ${mb(photoBytes)}。`, pct = 0;
-  if (env.persist === false) status = Native ? '无法打开本机存储，新收藏只保留到关闭 App。' : '此环境无法使用本机存储（预览限制或隐私模式），新收藏只保留到关闭页面。请用「导出备份」保存。';
-  else if (env.persist === null) status = '正在连接本机存储…';
-  else status = Native ? '照片保存在本 App 内，卸载 App 会一并删除，建议定期导出备份。' : '照片保存在当前浏览器的本机存储里，不会上传。换浏览器或清理网站数据会丢失，建议定期导出备份。';
+  let status, detail = L(`${mine.length} 段回忆，照片约 ${mb(photoBytes)}。`, `${mine.length} ${mine.length === 1 ? 'memory' : 'memories'}, photos about ${mb(photoBytes)}.`), pct = 0;
+  if (env.persist === false) status = Native ? L('无法打开本机存储，新收藏只保留到关闭 App。', 'Storage could not be opened; new memories last until the app closes.') : L('此环境无法使用本机存储（预览限制或隐私模式），新收藏只保留到关闭页面。请用「导出备份」保存。', 'Storage is unavailable here (preview limits or private browsing), so new memories last until the page closes. Use “Export backup” to keep them.');
+  else if (env.persist === null) status = L('正在连接本机存储…', 'Connecting to storage on this device…');
+  else status = Native ? L('照片保存在本 App 内，卸载 App 会一并删除，建议定期导出备份。', 'Photos are stored inside this app and are removed if you delete it. Export a backup regularly.') : L('照片保存在当前浏览器的本机存储里，不会上传。换浏览器或清理网站数据会丢失，建议定期导出备份。', 'Photos are stored in this browser on this device and are never uploaded. Switching browsers or clearing site data loses them, so export a backup regularly.');
   try{
     const est = await navigator.storage?.estimate?.();
-    if (est?.quota){ pct = est.usage / est.quota; detail += ` 本站已用 ${mb(est.usage)}，剩余约 ${mb(Math.max(0, est.quota - est.usage))}。`; if (pct > .8) detail += ' 空间快满了，新照片可能无法保存。'; }
+    if (est?.quota){ pct = est.usage / est.quota; detail += L(` 本站已用 ${mb(est.usage)}，剩余约 ${mb(Math.max(0, est.quota - est.usage))}。`, ` This site uses ${mb(est.usage)}, about ${mb(Math.max(0, est.quota - est.usage))} left.`); if (pct > .8) detail += L(' 空间快满了，新照片可能无法保存。', ' Storage is nearly full; new photos may not save.'); }
   }catch{}
   let persisted = false;
   try{ persisted = !!(await navigator.storage?.persisted?.()); }catch{}
   $('persistBtn').hidden = !(env.persist && navigator.storage?.persist && !persisted && !Native);
-  if (persisted) detail += ' 已获浏览器长期保存许可。';
+  if (persisted) detail += L(' 已获浏览器长期保存许可。', ' The browser has granted persistent storage.');
   $('storeStatus').textContent = status; $('storeDetail').textContent = detail;
   $('meterBar').style.width = Math.round(clamp(pct, 0, 1) * 100) + '%';
 }
-$('persistBtn').onclick = async () => { try{ const ok = await navigator.storage.persist(); notify(ok ? '浏览器已同意长期保存' : '浏览器暂未同意，常用此页面后可再试'); }catch{ notify('此环境不支持申请长期保存'); } updateStorage(); };
+$('persistBtn').onclick = async () => { try{ const ok = await navigator.storage.persist(); notify(ok ? L('浏览器已同意长期保存', 'The browser granted persistent storage') : L('浏览器暂未同意，常用此页面后可再试', 'Not granted yet; try again after using this page more often')); }catch{ notify(L('此环境不支持申请长期保存', 'Persistent storage cannot be requested here')); } updateStorage(); };
 
 /* ---------- backup / restore ---------- */
 function blobToDataURL(b){ return new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = () => rej(r.error); r.readAsDataURL(b); }); }
 async function exportBackup(){
   const hint = $('backupHint');
-  if (!mine.length){ hint.textContent = '还没有自己的回忆可以备份（示例不会导出）。'; return; }
-  $('exportBtn').disabled = true; hint.textContent = '正在打包照片…';
+  if (!mine.length){ hint.textContent = L('还没有自己的回忆可以备份（示例不会导出）。', 'There are no memories of your own to back up yet (demos are not exported).'); return; }
+  $('exportBtn').disabled = true; hint.textContent = L('正在打包照片…', 'Packing photos…');
   try{
     const memories = [];
     for (const m of sorted(mine)) memories.push({id:m.id, slot:m.slot, date:m.date, title:m.title, note:m.note || '', createdAt:m.createdAt, updatedAt:m.updatedAt, image:await blobToDataURL(m.blob)});
     const text = JSON.stringify({app:'xingcang-lunar-atlas', format:2, exportedAt:new Date().toISOString(), count:memories.length, memories});
-    const name = `星藏备份-${isoDate()}.json`;
-    if (Native){ await Native.call('shareBackup', {filename:name, text}); hint.textContent = '已打开系统分享面板，可存到「文件」、隔空投送或发给自己。'; return; }
+    const name = L(`星藏备份-${isoDate()}.json`, `lunar-atlas-backup-${isoDate()}.json`);
+    if (Native){ await Native.call('shareBackup', {filename:name, text}); hint.textContent = L('已打开系统分享面板，可存到「文件」、隔空投送或发给自己。', 'The share sheet is open: save to Files, AirDrop it or send it to yourself.'); return; }
     if (downloadsApi){
-      try{ await downloadsApi.save({filename:name, data:new Blob([text], {type:'application/json'})}); hint.textContent = `已导出 ${memories.length} 段回忆（${mb(text.length)}）。`; return; }
-      catch(err){ if (err?.code === 'declined'){ hint.textContent = '已取消导出。'; return; } if (err?.code === 'rate_limited'){ hint.textContent = '已有一个保存确认在等待，请先处理它。'; return; } }
+      try{ await downloadsApi.save({filename:name, data:new Blob([text], {type:'application/json'})}); hint.textContent = L(`已导出 ${memories.length} 段回忆（${mb(text.length)}）。`, `Exported ${memories.length} ${memories.length === 1 ? 'memory' : 'memories'} (${mb(text.length)}).`); return; }
+      catch(err){ if (err?.code === 'declined'){ hint.textContent = L('已取消导出。', 'Export cancelled.'); return; } if (err?.code === 'rate_limited'){ hint.textContent = L('已有一个保存确认在等待，请先处理它。', 'A save confirmation is already waiting; please answer it first.'); return; } }
     }
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], {type:'application/json'})); a.download = name; document.body.append(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 5000);
-    hint.textContent = `已请求下载 ${name}。若没有出现下载，请检查浏览器的下载设置。`;
-  }catch(err){ hint.textContent = (err?.code === 'cancelled') ? '已取消导出。' : '导出失败：' + (err?.message || err?.name || '未知错误'); }
+    hint.textContent = L(`已请求下载 ${name}。若没有出现下载，请检查浏览器的下载设置。`, `Download of ${name} requested. If nothing appears, check your browser’s download settings.`);
+  }catch(err){ hint.textContent = (err?.code === 'cancelled') ? L('已取消导出。', 'Export cancelled.') : L('导出失败：', 'Export failed: ') + (err?.message || err?.name || L('未知错误', 'unknown error')); }
   finally{ $('exportBtn').disabled = false; }
 }
 async function restoreText(text){
   const hint = $('backupHint');
-  let data; try{ data = JSON.parse(text); }catch{ hint.textContent = '这不是有效的星藏备份文件（JSON 解析失败）。'; return; }
+  let data; try{ data = JSON.parse(text); }catch{ hint.textContent = L('这不是有效的星藏备份文件（JSON 解析失败）。', 'This is not a valid Lunar Atlas backup (the JSON could not be parsed).'); return; }
   const list = Array.isArray(data) ? data : data?.memories;
-  if (!Array.isArray(list)){ hint.textContent = '文件里没有找到回忆列表，可能不是星藏备份。'; return; }
+  if (!Array.isArray(list)){ hint.textContent = L('文件里没有找到回忆列表，可能不是星藏备份。', 'No memory list was found in this file; it may not be a Lunar Atlas backup.'); return; }
   let added = 0, updated = 0, skipped = 0, bad = 0, failed = 0, lastErr = null;
   for (const e of list){
     const m = /^data:(image\/[\w.+-]+);base64,(.+)$/.exec(e?.image || '');
@@ -2055,20 +2134,20 @@ async function restoreText(text){
     if (existing && (existing.updatedAt || '') >= (e.updatedAt || '')){ skipped++; continue; }
     let blob; try{ blob = b64ToBlob(m[2], m[1]); }catch{ bad++; continue; }
     const slot = existing ? existing.slot : (validSlot(e.slot) && !slotTaken(e.slot, e.id) ? e.slot : freeSlot());
-    const item = prepare({id:e.id, slot, date:e.date, title:String(e.title || '').slice(0, 70) || '未命名回忆', note:String(e.note || '').slice(0, 1000), blob, createdAt:e.createdAt || null, updatedAt:e.updatedAt || null});
+    const item = prepare({id:e.id, slot, date:e.date, title:String(e.title || '').slice(0, 70) || L('未命名回忆', 'Untitled memory'), note:String(e.note || '').slice(0, 1000), blob, createdAt:e.createdAt || null, updatedAt:e.updatedAt || null});
     try{ await persistItem(item); }catch(err){ failed++; lastErr = err; continue; }
     if (existing){ dropUrl(existing.id); mine = mine.map(x => x.id === item.id ? item : x); updated++; } else { mine.push(item); added++; }
   }
   renderAll(); updateStorage();
-  hint.textContent = `恢复完成：新增 ${added}，更新 ${updated}，已存在 ${skipped}` + (bad ? `，无法识别 ${bad}` : '') + (failed ? `，保存失败 ${failed}（${saveError(lastErr)}）` : '') + (env.persist === false && (added + updated) ? '。注意：此环境无法长期保存。' : '。');
+  hint.textContent = L(`恢复完成：新增 ${added}，更新 ${updated}，已存在 ${skipped}` + (bad ? `，无法识别 ${bad}` : '') + (failed ? `，保存失败 ${failed}（${saveError(lastErr)}）` : '') + (env.persist === false && (added + updated) ? '。注意：此环境无法长期保存。' : '。'), `Restore complete: ${added} added, ${updated} updated, ${skipped} already present` + (bad ? `, ${bad} unrecognised` : '') + (failed ? `, ${failed} failed to save (${saveError(lastErr)})` : '') + (env.persist === false && (added + updated) ? '. Note: storage is unavailable here.' : '.'));
   if (added + updated){ const first = mine[mine.length - 1]; choose(first, {focus:true}); }
 }
 $('exportBtn').onclick = exportBackup;
 $('importBtn').onclick = async () => {
-  if (Native){ try{ const r = await Native.call('importBackup'); if (r?.text) restoreText(r.text); }catch(e){ if (e.code !== 'cancelled') $('backupHint').textContent = '无法读取备份：' + e.message; } return; }
+  if (Native){ try{ const r = await Native.call('importBackup'); if (r?.text) restoreText(r.text); }catch(e){ if (e.code !== 'cancelled') $('backupHint').textContent = L('无法读取备份：', 'Cannot read the backup: ') + e.message; } return; }
   $('importInput').click();
 };
-$('importInput').onchange = async () => { const f = $('importInput').files[0]; $('importInput').value = ''; if (!f) return; $('backupHint').textContent = '正在读取备份…'; try{ restoreText(await f.text()); }catch{ $('backupHint').textContent = '无法读取这个文件。'; } };
+$('importInput').onchange = async () => { const f = $('importInput').files[0]; $('importInput').value = ''; if (!f) return; $('backupHint').textContent = L('正在读取备份…', 'Reading backup…'); try{ restoreText(await f.text()); }catch{ $('backupHint').textContent = L('无法读取这个文件。', 'This file cannot be read.'); } };
 
 /* ---------- data dialog & settings ---------- */
 function openData(focusKeys){ $('demoToggle').checked = ui.mode === 'demo'; $('motionToggle').checked = ui.reduceMotion; const origin = document.activeElement?.closest?.('button'); updateStorage(); $('dataDialog').showModal(); expandDialog($('dataDialog'), origin); if (focusKeys) $('keysSection').scrollIntoView({block:'start'}); }
@@ -2302,18 +2381,20 @@ const ASTERISMS = XIU.map(([name, pts, edges], i) => {
 });
 const GROUP_LABELS = GUARD_CENTRES.map(c => tangentAt(c, 0, -.33).v);
 const MILKY = (() => { const r = randomFrom(7171), out = []; for (let i = 0; i < 64; i++){ const lon = i*TAU/64 + (r() - .5)*.06; out.push({p:sphereBand(lon, (r() - .5)*.14, 1.15), s:.10 + r()*.12, a:.05 + r()*.07}); } return out; })();
-const SPECKS = (() => { const r = randomFrom(9090), out = []; for (let i = 0; i < 300; i++){ const y = r()*2 - 1, t = r()*TAU, q = Math.sqrt(1 - y*y); out.push({p:{x:Math.cos(t)*q, y, z:Math.sin(t)*q}, s:.4 + r()*.55, a:.2 + r()*.3}); } return out; })();
+const SPECKS = (() => { const r = randomFrom(9090), out = []; for (let i = 0; i < 640; i++){ const y = r()*2 - 1, t = r()*TAU, q = Math.sqrt(1 - y*y); out.push({p:{x:Math.cos(t)*q, y, z:Math.sin(t)*q}, s:.4 + r()*.55, a:.2 + r()*.3}); } return out; })();
 const bgOff = {yaw:0, pitch:0};
 function skyView(){ return {yaw:cam.yaw + bgOff.yaw, pitch:cam.pitch + bgOff.pitch}; }
 function anchorSky(){
   const s = selected(), g = s ? Math.max(0, XIU_GROUPS.findIndex(n => n.endsWith(s.lunar.sector.name))) : 3;
   const c = GUARD_CENTRES[g];
-  bgOff.yaw = Math.atan2(c.x, c.z) - cam.yaw; bgOff.pitch = 0 - cam.pitch; bdKey = '';
+  bgOff.yaw = Math.atan2(c.x, c.z) - target.yaw; bgOff.pitch = 0 - target.pitch; bdKey = '';  /* aim at where the camera is heading, so the guardian ends up straight ahead */
 }
 function bproj(v, vw, S, cx, cy){
+  /* first-person sky: every direction is infinitely far away. Stereographic lens (shapes stay true toward the edges); S is the focal length in px. */
   const c = Math.cos(vw.yaw), s2 = Math.sin(vw.yaw), cP = Math.cos(vw.pitch), sP = Math.sin(vw.pitch);
-  const x = v.x*c - v.z*s2, z = v.x*s2 + v.z*c, vv = v.y*cP - z*sP, d = v.y*sP + z*cP;
-  return {x:cx + x*S, y:cy - vv*S, d};
+  const x = v.x*c - v.z*s2, z = v.x*s2 + v.z*c, vv = v.y*cP - z*sP, d0 = v.y*sP + z*cP, L = Math.hypot(x, vv, d0) || 1, d = d0/L;
+  if (d < .06) return {x:-1e5, y:-1e5, d};
+  const k = 2*S/(L + d0); return {x:cx + x*k, y:cy - vv*k, d};
 }
 function bdGlyph(x, y, r, rgb, a){
   const hx = x + r*.7, hy = y + r*.5, g = fctx.createRadialGradient(hx, hy, 0, hx, hy, r*4.6);
@@ -2326,63 +2407,92 @@ function bdGlyph(x, y, r, rgb, a){
 }
 /* ---------- v15 · 四象 Han-tile silhouettes on the sky; 二十八宿 as star lines and names on an overlay ---------- */
 const HAN_RGB = [[79, 194, 143], [160, 112, 224], [215, 220, 228], [226, 84, 63]];
-const HAN_ANG = .9;   /* angular size of each 四象 silhouette on the sky (radians) */
+const HAN_ANG = .4;  /* pushed farther back: smaller on the sky */   /* angular size of each 四象 silhouette on the sky (radians) */
 const HAN_SPRITES = [0, 1, 2, 3].map(() => ({cv:null, px:0}));
 const fx = $('skyfx'), fctx = fx.getContext('2d');
 document.body.insertBefore(fx, bd.nextSibling);
 let skyVisible = [], beastsVisible = [];
+/* depth of field: zooming in focuses on the story stars, so the far sky softens and dims a little; zooming out brings it back into focus */
+let depthKey = '';
+const XIU_FAR = .72;  /* 二十八宿 drawn smaller around their centres so they read as farther away */
+/* 星尘: a few hundred faint motes in 3-D around the atlas, in front of and behind the story stars.
+   They turn with the stars and stream past when you zoom (the camera moves forward), so the atlas sits inside the sky instead of on top of it. */
+const DUST = (() => { let x = 20261130; const r = () => (x = (x*1664525 + 1013904223) >>> 0)/4294967296; const a = [];
+  for (let i = 0; i < 420; i++){ const u = r()*2 - 1, t = r()*TAU, q = Math.sqrt(1 - u*u), R = 1.2 + Math.pow(r(), .7)*2.6; a.push({x:q*Math.cos(t)*R, y:u*R, z:q*Math.sin(t)*R, s:.5 + r()*.9, a:.24 + r()*.4, w:r() < .14}); }
+  return a; })();
+function drawDust(Z, ox, oy){
+  const D = 4.15/Math.pow(Z, .55), base = Math.min(W, H)*.38*Math.pow(Z, .45), cx = ox + W*.5, cy = oy + H*.52;
+  for (const m of DUST){
+    const x = m.x*ca - m.z*sa, z = m.x*sa + m.z*ca, v = m.y*cp - z*sp, depth = m.y*sp + z*cp, dist = D - depth;
+    if (dist < .42) continue;
+    const k = D/dist, px = cx + x*base*k, py = cy - v*base*k;
+    if (px < -8 || py < -8 || px > VW + 8 || py > VH + 8) continue;
+    const a = m.a*Math.min(1, (dist - .42)/.9)*Math.min(1, .35 + k*.45), r = m.s*Math.min(2.8, .5 + k*.42);
+    fctx.beginPath(); fctx.arc(px, py, r, 0, TAU); fctx.fillStyle = m.w ? `rgba(236,226,206,${a.toFixed(3)})` : `rgba(206,212,224,${a.toFixed(3)})`; fctx.fill();
+  }
+}
+function skyDepth(Z){
+  const zin = Math.max(0, Math.min(1.8, Z - 1)), zout = Math.max(0, 1 - Z);
+  const far = (zin*1.5).toFixed(2), near = (zin*.55).toFixed(2), dim = (1 - zin*.12 + zout*.06).toFixed(3);
+  const key = far + '|' + near + '|' + dim; if (key === depthKey) return; depthKey = key;
+  bd.style.filter = +far ? `blur(${far}px) brightness(${dim})` : `brightness(${dim})`;
+  fx.style.filter = +near ? `blur(${near}px)` : '';
+}
 function drawBackdrop(){
   const vw = skyView();
   const sr = $('sky').getBoundingClientRect(), ox = sr.left, oy = sr.top;
-  const key = [W, H, VW, VH, ox.toFixed(1), oy.toFixed(1), vw.yaw.toFixed(4), vw.pitch.toFixed(4)].join('|');
+  const key = [W, H, VW, VH, ox.toFixed(1), oy.toFixed(1), vw.yaw.toFixed(4), vw.pitch.toFixed(4), cam.zoom.toFixed(4)].join('|');
   if (key === bdKey) return; bdKey = key;
-  const mob = W < 600, S = mob ? W*.95 : Math.max(W, H)*.62, cx = ox + W*.5, cy = oy + H*.52;
-  const fade = d => Math.max(0, Math.min(1, (d - .02)/.3));
+  const Z = cam.zoom, mob = W < 600, S0 = Math.max(VW, VH)*(mob ? .62 : .56), S = S0*Math.pow(Z, .05), SA = S0*Math.pow(Z, .07), cx = ox + W*.5, cy = oy + H*.52;
+  const fade = d => Math.max(0, Math.min(1, (d - .2)/.3));  /* soften toward the edge of view */
   bctx.setTransform(DPR, 0, 0, DPR, 0, 0); bctx.clearRect(0, 0, VW, VH);
   fctx.setTransform(DPR, 0, 0, DPR, 0, 0); fctx.clearRect(0, 0, VW, VH);
-  const SM = Math.max(VW, VH)*.95;
+  const SM = S0*Math.pow(Z, .03);  /* depth layers: Milky Way far (^.35), 四象 mid (^.7), 二十八宿 lines near (^.85), story stars nearest (^1) */
+  skyDepth(Z);
   for (const m of MILKY){
-    const q = bproj(m.p, vw, SM, cx, cy); if (q.d < .05) continue;
-    const r = m.s*SM, a = m.a*Math.min(1, q.d*1.6);
+    const q = bproj(m.p, vw, SM, cx, cy); if (q.d < .2) continue;
+    const r = m.s*SM*1.5/q.d, a = m.a*Math.min(1, q.d*1.6);
     const g = bctx.createRadialGradient(q.x, q.y, 0, q.x, q.y, r);
     g.addColorStop(0, `rgba(150,154,164,${(a*.8).toFixed(3)})`); g.addColorStop(.55, `rgba(120,124,134,${(a*.36).toFixed(3)})`); g.addColorStop(1, 'rgba(100,104,112,0)');
     bctx.fillStyle = g; bctx.fillRect(q.x - r, q.y - r, r*2, r*2);
   }
-  for (const sp of SPECKS){ const q = bproj(sp.p, vw, SM, cx, cy); if (q.d < .05 || q.x < -2 || q.y < -2 || q.x > VW + 2 || q.y > VH + 2) continue; bctx.beginPath(); bctx.arc(q.x, q.y, sp.s, 0, TAU); bctx.fillStyle = `rgba(214,218,226,${(sp.a*Math.min(1, q.d*1.5)).toFixed(3)})`; bctx.fill(); }
+  for (const sp of SPECKS){ const q = bproj(sp.p, vw, SM, cx, cy); if (q.d < .15 || q.x < -2 || q.y < -2 || q.x > VW + 2 || q.y > VH + 2) continue; bctx.beginPath(); bctx.arc(q.x, q.y, sp.s, 0, TAU); bctx.fillStyle = `rgba(214,218,226,${(sp.a*Math.min(1, q.d*1.5)).toFixed(3)})`; bctx.fill(); }
     /* ---- 四象: Han-tile silhouettes laid on the sphere (affine from the projected tangent frame) ---- */
   skyVisible = []; beastsVisible = [];
   const eps = .01;
   GUARD_CENTRES.forEach((c, gi) => {
-    const q = bproj(c, vw, S, cx, cy); if (q.d <= .02) return;
+    const q = bproj(c, vw, S, cx, cy); if (q.d <= .22) return;
     if (q.d > .2 && q.x > -S*.3 && q.x < VW + S*.3 && q.x > ox - S*.3 && q.x < ox + W + S*.3) skyVisible.push(XIU_GROUPS[gi]);
     const t = tangentAt(c, 0, 0), q1 = bproj({x:c.x + t.e1.x*eps, y:c.y + t.e1.y*eps, z:c.z + t.e1.z*eps}, vw, S, cx, cy), q2 = bproj({x:c.x + t.e2.x*eps, y:c.y + t.e2.y*eps, z:c.z + t.e2.z*eps}, vw, S, cx, cy);
     const E1 = [(q1.x - q.x)/eps, (q1.y - q.y)/eps], E2 = [(q2.x - q.x)/eps, (q2.y - q.y)/eps];
-    const gd = HAN_SPRITES[gi], px = Math.max(96, Math.min(1500, Math.round(HAN_ANG*S*DPR/64)*64));
+    const gd = HAN_SPRITES[gi], px = Math.max(96, Math.min(1536, Math.round(96*Math.pow(2, Math.ceil(2*Math.log2(Math.max(1, HAN_ANG*S*DPR/96)))/2)/16)*16));  /* √2 size buckets: no re-render on every zoom frame */
     if (!gd.cv || gd.px !== px){ gd.cv = HAN.render(HAN.keys[gi], px, HAN_RGB[gi], HAN_RGB[gi].map(v => Math.round(v + (255 - v)*.5))); gd.px = px; }
     const k = HAN_ANG/px;
     bctx.save();
     bctx.setTransform(DPR*E1[0]*k, DPR*E1[1]*k, -DPR*E2[0]*k, -DPR*E2[1]*k, DPR*q.x, DPR*q.y);
-    bctx.globalAlpha = (mob ? .9 : .94)*fade(q.d);
+    bctx.globalAlpha = (mob ? .8 : .84)*fade(q.d);
     bctx.drawImage(gd.cv, -px/2, -px/2);
     bctx.restore();
   });
   ASTERISMS.forEach((ast, k) => { const q = bproj(ast.c, vw, S, cx, cy); if (q.d > .2 && q.x > 0 && q.x < VW && q.y > 0 && q.y < VH) beastsVisible.push(ast.name); });
+  drawDust(Z, ox, oy);
   /* ---- overlay: group names, asterisms, mansion names ---- */
   GUARD_CENTRES.forEach((c, gi) => {
-    const lq = bproj(GROUP_LABELS[gi], vw, S, cx, cy);
-    if (lq.d > .05){ fctx.font = '400 12px "PingFang SC","Noto Sans SC",system-ui,sans-serif'; fctx.textAlign = 'center'; fctx.fillStyle = `rgba(${mixWhite(XIU_COLORS[gi], .35)},${(.6*fade(lq.d)).toFixed(3)})`; fctx.fillText(XIU_GROUPS[gi], lq.x, lq.y); }
+    const lq = bproj(GROUP_LABELS[gi], vw, SA, cx, cy);
+    if (lq.d > .2){ fctx.font = '400 12px "PingFang SC","Noto Sans SC",system-ui,sans-serif'; fctx.textAlign = 'center'; fctx.fillStyle = `rgba(${mixWhite(XIU_COLORS[gi], .35)},${(.6*fade(lq.d)).toFixed(3)})`; fctx.fillText(groupLabel(XIU_GROUPS[gi]), lq.x, lq.y); }
   });
   fctx.lineCap = 'round'; fctx.font = '300 11px "PingFang SC","Noto Sans SC",system-ui,sans-serif'; fctx.textAlign = 'center';
   ASTERISMS.forEach((ast, k) => {
-    const qs = ast.stars.map(s => bproj(s.v, vw, S, cx, cy));
-    const dmin = Math.min(...qs.map(q => q.d)); if (dmin < .03) return;
+    const cq = bproj(ast.c, vw, SA, cx, cy), far = q => ({x:cq.x + (q.x - cq.x)*XIU_FAR, y:cq.y + (q.y - cq.y)*XIU_FAR, d:q.d});
+    const qs = ast.stars.map(s => far(bproj(s.v, vw, SA, cx, cy)));
+    const dmin = Math.min(...qs.map(q => q.d)); if (dmin < .2) return;
     const f = fade(dmin), rgb = XIU_COLORS[ast.group];
-    fctx.lineWidth = .8; fctx.strokeStyle = `rgba(${mixWhite(rgb, .45)},${(.34*f).toFixed(3)})`; fctx.beginPath();
+    fctx.lineWidth = .8; fctx.strokeStyle = `rgba(${mixWhite(rgb, .45)},${(.3*f).toFixed(3)})`; fctx.beginPath();
     for (const [a, b] of ast.edges){ fctx.moveTo(qs[a].x, qs[a].y); fctx.lineTo(qs[b].x, qs[b].y); }
     fctx.stroke();
-    ast.stars.forEach((s, i) => bdGlyph(qs[i].x, qs[i].y, 1.4 + s.m*1.8, rgb, (.5 + s.m*.3)*f));
-    const lq = bproj(ast.label, vw, S, cx, cy);
-    fctx.font = '400 11.5px "PingFang SC","Noto Sans SC",system-ui,sans-serif'; fctx.fillStyle = `rgba(${mixWhite(rgb, .55)},${(.8*f).toFixed(3)})`; fctx.fillText(ast.name, lq.x, lq.y + 4);
+    ast.stars.forEach((s, i) => bdGlyph(qs[i].x, qs[i].y, 1.2 + s.m*1.5, rgb, (.5 + s.m*.3)*f));
+    const lq = far(bproj(ast.label, vw, SA, cx, cy));
+    fctx.font = '400 11.5px "PingFang SC","Noto Sans SC",system-ui,sans-serif'; fctx.fillStyle = `rgba(${mixWhite(rgb, .55)},${(.8*f).toFixed(3)})`; fctx.fillText(xiuLabel(ast.name), lq.x, lq.y + 4);
   });
 }
 
@@ -2455,11 +2565,11 @@ function setMode(mode, {keepSelection = false} = {}){
     const want = byId(mode === 'demo' ? ui.selDemo : ui.selMine);
     const s = want && !!want.demo === (mode === 'demo') ? want : sorted(allItems())[0] || null;
     selectedId = s?.id || null; ui.selectedId = selectedId;
-    if (s) focusStar(s);
+    if (s){ focusStar(s); anchorSky(); }   /* new atlas: its first star's guardian straight ahead */
   }
   saveUI(); renderAll();
   if (motionOK()){ canvas.getAnimations().forEach(a => a.cancel()); canvas.animate([{opacity:.15, filter:'blur(6px)'},{opacity:1, filter:'blur(0)'}], {duration:420, easing:'cubic-bezier(.2,.8,.2,1)'}); }
-  announce(mode === 'demo' ? '已切换到示例星图：12 个 AI 生成示例，非真实记录' : `已切换到我的星图：${mine.length} 颗星`);
+  announce(mode === 'demo' ? L('已切换到示例星图：12 个 AI 生成示例，非真实记录', 'Switched to the Demo Atlas: 12 AI-generated samples, not real records') : L(`已切换到我的星图：${mine.length} 颗星`, `Switched to My Atlas: ${mine.length} ${mine.length === 1 ? 'star' : 'stars'}`));
 }
 
 /* ---------- v4 hover, press & focus feedback ---------- */
@@ -2479,7 +2589,7 @@ function showPeek(item){
     pk.querySelector('img').src = imageUrl(item);
     pk.querySelector('strong').textContent = item.title;
     pk.querySelector('small').textContent = `${item.lunar.monthName}${item.lunar.dayName} · ${item.lunar.sector.name}`;
-    pk.querySelector('em').textContent = solarShort(item.date) + (item.demo ? ' · AI 示例' : ' · 我的照片');
+    pk.querySelector('em').textContent = solarShort(item.date) + (item.demo ? L(' · AI 示例', ' · AI demo') : L(' · 我的照片', ' · my photo'));
   }
   peekItem = item;
   const o = picks.find(q => q.item.id === item.id);
@@ -2507,9 +2617,10 @@ window.__lunarAtlasTest = { starPoint:id => { const it = byId(id); return it ? s
 /* ---------- boot ---------- */
 {
   const t = isoDate(), l = lunarDate(t);
-  $('todayLunar').textContent = l ? `${l.yearName}年 · ${l.monthName}${l.dayName}` : t;
+  $('todayLunar').textContent = l ? L(`${l.yearName}年 · ${l.monthName}${l.dayName}`, `${l.yearName} ${pyYear(l.yearName)} · ${l.monthName}${l.dayName} (${lunarMD(l)})`) : t;
   $('todaySolar').textContent = solarText(t);
 }
+function renderToday(){ const t = isoDate(), l = lunarDate(t); $('todayLunar').textContent = l ? L(`${l.yearName}年 · ${l.monthName}${l.dayName}`, `${l.yearName} ${pyYear(l.yearName)} · ${l.monthName}${l.dayName} (${lunarMD(l)})`) : t; $('todaySolar').textContent = solarText(t); }
 setPage(ui.page === 'archive' ? 'archive' : 'atlas');
 renderAll(); resize(); updateHints(); placeLenses(); pageReady = true;
 (async () => {
@@ -2530,7 +2641,7 @@ renderAll(); resize(); updateHints(); placeLenses(); pageReady = true;
     for (const t of temp){ try{ await persistItem(t); }catch{} }
   }catch(err){
     env.persist = false; db = null;
-    if (err?.message === 'blocked') notify('另一个标签页正在使用旧版星藏，请关闭它后刷新。');
+    if (err?.message === 'blocked') notify(L('另一个标签页正在使用旧版星藏，请关闭它后刷新。', 'Another tab is using an older Lunar Atlas. Close it, then refresh.'));
   }
   if (!selected()){ const first = sorted(allItems())[0]; selectedId = first?.id || null; ui.selectedId = selectedId; }
   focusStar(selected(), true);   /* opening view: one star centred and discoverable */
@@ -2542,10 +2653,69 @@ renderAll(); resize(); updateHints(); placeLenses(); pageReady = true;
     if (!draft.editId || target2){
       openForm(target2, draft);
       if (draft.hasPhoto && db){ try{ const d = await idb('drafts','readonly', s => s.get('current')); if (d?.blob instanceof Blob) setPicture(d.blob); }catch{} }
-      notify('已恢复上次未保存的草稿', {label:'丢弃草稿', run: closeForm});
+      notify(L('已恢复上次未保存的草稿', 'Your unsaved draft was restored'), {label:L('丢弃草稿', 'Discard draft'), run: closeForm});
     } else clearDraft();
   }
 })();
+
+/* ---------- v17 · language switching ---------- */
+function setLang(lang){
+  if (lang !== 'en' && lang !== 'zh') return;
+  LANG = lang; try{ localStorage.setItem(LANG_KEY, lang); }catch{}
+  applyStatic();
+  demoText(demoItems);
+  fillYears();
+  if ($('formDialog').open){ $('formTitle').textContent = editing ? L('编辑回忆', 'Edit memory') : L('收藏一刻', 'Keep a moment'); $('saveBtn').textContent = editing ? L('保存修改', 'Save changes') : L('收进星图', 'Add to atlas'); $('dropText').textContent = picture ? L('已选好照片。可以替换：', 'Photo selected. Replace it:') : L('拖入一张照片，或：', 'Drop a photo here, or:'); if (dateMode === 'lunar') syncLunarSelects($('dateInput').value); updateConvert(); updateHints(); }
+  if ($('dataDialog').open) updateStorage();
+  $('pageTitle').textContent = ui.page === 'atlas' ? L('我的星图', 'My Atlas') : L('我的记忆集', 'My Archive');
+  $('subhead').textContent = ui.page === 'atlas' ? L('一段回忆，一颗星：星星均匀散布在天球上，四象神兽的发光剪影与二十八宿星线随星图一起转动。', I18N_STATIC['一段回忆，一颗星：星星均匀散布在天球上，四象神兽的发光剪影与二十八宿星线随星图一起转动。']) : L('按农历年份翻看收藏在星图里的时刻。', 'Browse the moments kept in your atlas by lunar year.');
+  renderAll();
+  if (!$('results').hidden) renderSearch();
+  renderToday();
+  bdKey = ''; requestFrame();
+  if (typeof placeLenses === 'function') placeLenses();
+  announce(L('已切换到中文', 'Switched to English'));
+}
+for (const b of document.querySelectorAll('.langSwitch [data-lang]')) b.addEventListener('click', () => { if (b.dataset.lang !== LANG) setLang(b.dataset.lang); });
+applyStatic();
+
+/* ---------- v18 · installable phone app (PWA): offline shell, home-screen install ---------- */
+const isStandalone = () => matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: minimal-ui)').matches || navigator.standalone === true;
+const isIOSDevice = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+let deferredInstall = null;
+if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol) && !Native) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+function renderInstall(){
+  const t = $('installTitle'), p = $('installText'), b = $('installBtn'); if (!t) return;
+  t.textContent = L('安装为手机 App', 'Install as an app');
+  b.textContent = L('安装 App', 'Install app');
+  if (Native){ $('installSection').hidden = true; return; }
+  if (isStandalone()){ p.textContent = L('你正在使用已安装的星藏 App。回忆仍然只保存在这台设备上。', 'You are using the installed Lunar Atlas app. Your memories still stay on this device.'); b.hidden = true; return; }
+  if (deferredInstall){ p.textContent = L('把星藏添加到主屏幕：全屏打开、离线可用，回忆仍然只保存在本机。', 'Add Lunar Atlas to your home screen: it opens full screen and works offline, and your memories stay on this device.'); b.hidden = false; return; }
+  b.hidden = true;
+  p.textContent = isIOSDevice
+    ? L('在 Safari 中点「分享」按钮，再选「添加到主屏幕」。星藏会像 App 一样全屏打开，离线也能用。', 'In Safari, tap the Share button, then “Add to Home Screen”. Lunar Atlas opens full screen like an app and works offline.')
+    : L('在浏览器菜单中选择「安装应用」或「添加到主屏幕」。星藏会像 App 一样打开，离线也能用。', 'From the browser menu, choose “Install app” or “Add to Home screen”. Lunar Atlas opens like an app and works offline.');
+}
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredInstall = e; renderInstall(); });
+addEventListener('appinstalled', () => { deferredInstall = null; renderInstall(); notify(L('已添加到主屏幕', 'Added to your home screen')); });
+$('installBtn').addEventListener('click', async () => {
+  if (!deferredInstall) return;
+  const ev = deferredInstall; deferredInstall = null;
+  ev.prompt(); try{ await ev.userChoice; }catch{}
+  renderInstall();
+});
+for (const id of ['dataOpen', 'dockData']) $(id)?.addEventListener('click', () => setTimeout(renderInstall, 0));
+for (const b of document.querySelectorAll('.langSwitch [data-lang]')) b.addEventListener('click', () => setTimeout(renderInstall, 0));
+renderInstall();
+/* a one-time hint on phones, never inside the installed app or an embedded preview */
+if (!Native && !isStandalone() && isMobile() && window.top === window){
+  let seen = false; try{ seen = localStorage.getItem('xingcang-install-hint') === '1'; }catch{}
+  if (!seen) setTimeout(() => {
+    try{ localStorage.setItem('xingcang-install-hint', '1'); }catch{}
+    if (document.querySelector('dialog[open]')) return;
+    notify(L('可以把星藏添加到主屏幕，像 App 一样使用', 'Add Lunar Atlas to your home screen to use it like an app'), {label:L('怎么做', 'How'), run:() => { ($('dockData') && isMobile() ? $('dockData') : $('dataOpen')).click(); setTimeout(() => $('installSection')?.scrollIntoView({block:'center', behavior:'smooth'}), 350); }});
+  }, 7000);
+}
 }
 </script>
 </body>
