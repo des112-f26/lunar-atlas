@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Lunar Atlas · 星藏 — Project Documentation</title>
-<meta name="description" content="Lunar Atlas (星藏) keeps each memory as a star, dated by the Chinese lunar calendar and placed under the Four Symbols and 28 Lunar Mansions.">
+<meta name="description" content="Lunar Atlas (星藏): a memory journal where every moment becomes a star, dated by the Chinese lunar calendar. DES 112 project documentation.">
 <link rel="icon" href="assets/identity/app-icon-180.png">
 <link rel="apple-touch-icon" href="assets/identity/app-icon-180.png">
 <meta property="og:image" content="assets/video/desktop-poster.jpg">
@@ -122,6 +122,45 @@ footer a{color:var(--ink2)}
 ul.clean{margin:0;padding-left:1.1em;color:var(--ink2)}ul.clean li{margin:4px 0}
 .zh{font-family:var(--serif)}
 </style>
+<style>
+.heroWord{width:min(560px,100%);height:auto;margin:0 0 22px}
+.h1sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.q{font:600 clamp(24px,3vw,34px)/1.35 var(--serif);margin:0 0 20px;max-width:30em}
+.sub{font:600 13px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--ink3);margin:44px 0 18px}
+.card ul{margin:10px 0 0;padding-left:1.1em;color:var(--ink2)}.card li{margin:3px 0}
+.card .q2{color:var(--ink);font-weight:500}
+.note{font-size:14px;color:var(--ink3);margin-top:14px}
+.ex{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+@media (max-width:1000px){.ex{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.ex{grid-template-columns:1fr}}
+.ex .card h3{font-size:18px}
+.ex .place{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink3);display:block;margin-bottom:8px}
+.btn.arena{margin-top:22px}
+.sketch{counter-increment:sk}
+.sketches{counter-reset:sk;display:grid;gap:16px;grid-template-columns:repeat(2,1fr)}
+@media (max-width:760px){.sketches{grid-template-columns:1fr}}
+.sketch h3::before{content:counter(sk) " · ";color:var(--ink3)}
+.sketch.chosen{border-color:var(--silver);background:rgba(215,220,228,.07)}
+.sketch.chosen .tag{color:var(--silver)}
+.prompt{display:block;font-family:var(--serif);font-size:15px;color:var(--ink);background:rgba(255,255,255,.05);border-radius:10px;padding:10px 12px;margin:10px 0 0;border:1px solid var(--line)}
+.prompt small{display:block;font-family:var(--sans);color:var(--ink3);font-size:13px;margin-top:4px}
+.appGrid{display:grid;grid-template-columns:1fr 300px;gap:24px;align-items:start}
+@media (max-width:860px){.appGrid{grid-template-columns:1fr}}
+.qrBox{display:flex;gap:18px;align-items:center;margin-top:22px}
+.qrBox img{width:132px;height:132px;border-radius:12px;background:#fff;padding:6px}
+.qrBox p{margin:0;color:var(--ink2);font-size:15px}
+.explore{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+@media (max-width:900px){.explore{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:520px){.explore{grid-template-columns:1fr}}
+.explore figure{margin:0;border:1px solid var(--line);border-radius:16px;padding:18px;background:rgba(255,255,255,.03)}
+.explore figure.pick{border-color:var(--silver)}
+.explore img{width:100%;height:110px;object-fit:contain;object-position:left center}
+.explore figcaption{margin-top:12px;font-size:14px;color:var(--ink2)}
+.explore figcaption b{display:block;color:var(--ink);font-size:15px}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+@media (max-width:860px){.cols{grid-template-columns:1fr}}
+</style>
+
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -132,7 +171,7 @@ ul.clean{margin:0;padding-left:1.1em;color:var(--ink2)}ul.clean li{margin:4px 0}
       <span>星藏</span> Lunar Atlas
     </a>
     <nav class="nav" aria-label="Sections">
-      <a href="#research">Research</a><a href="#audience">Audience</a><a href="#concepts">Concepts</a><a href="#arena">Are.na</a><a href="#demo">Demo</a><a href="#identity">Identity</a>
+      <a href="#question">Question</a><a href="#research">Research</a><a href="#ideas">Ideas</a><a href="#process">Process</a><a href="#app">The app</a><a href="#reflection">Reflection</a>
     </nav>
   </div>
 </header>
@@ -141,126 +180,165 @@ ul.clean{margin:0;padding-left:1.1em;color:var(--ink2)}ul.clean li{margin:4px 0}
 <div class="hero" id="top">
   <div class="wrap">
     <div>
-      <p class="eyebrow">DES 112 · Final project · Xiaowen Ma</p>
-      <h1>星藏<small>Lunar Atlas</small></h1>
-      <p class="lede">An atlas for memories. Each memory becomes one star, dated by the Chinese lunar calendar and placed in the night sky under the Four Symbols (四象) and the 28 Lunar Mansions (二十八宿).</p>
+      <p class="eyebrow">DES 112 · Cultural Time App · Xiaowen Ma</p>
+      <h1 class="h1sr">星藏 Lunar Atlas</h1>
+      <img class="heroWord" src="assets/identity/wordmark-on-dark.svg" alt="星藏 Lunar Atlas wordmark">
+      <p class="lede">A memory journal where every moment becomes a star, dated by the Chinese lunar calendar and placed in the sky of the Four Symbols and the 28 Lunar Mansions.</p>
       <div class="btns">
-        <a class="btn primary" href="https://des112-f26.github.io/lunar-atlas/">Open the app ↗</a>
-        <a class="btn ghost" href="https://github.com/des112-f26/lunar-atlas">Code on GitHub ↗</a>
-        <a class="btn ghost" href="#demo">Watch the demo</a>
+        <a class="btn primary" href="https://des112-f26.github.io/lunar-atlas/">Open the live demo ↗</a>
+        <a class="btn ghost" href="https://github.com/des112-f26/lunar-atlas">GitHub repo ↗</a>
       </div>
     </div>
-    <img class="heroIcon" src="assets/identity/app-icon-1024.png" alt="Lunar Atlas app icon: a white four-pointed star on charcoal, with four coloured dots for the four directions">
+    <img class="heroIcon" src="assets/identity/app-icon-1024.png" alt="Lunar Atlas app icon: a white four-pointed star on charcoal with four coloured dots">
   </div>
 </div>
 
-<section id="idea">
+<section id="question">
   <div class="wrap">
-    <div class="sh"><div class="num">00 · The idea</div><div><h2>One memory, one star</h2><p>Photo apps sort our lives by the Gregorian calendar and a grid. Lunar Atlas asks what it would feel like to keep memories the way Chinese tradition kept time: by the moon, by the season and by the part of the sky the season belongs to.</p></div></div>
+    <div class="sh"><div class="num">01 · The question</div><div>
+      <p class="q">How do people and cultures understand time, and what if a memory app kept time the way they do?</p>
+      <p>Most apps measure life in one way: Gregorian dates in a grid. But cultures tell time by the moon, by seasons, by direction and by shared festivals. My angle: in Chinese tradition the sky itself was a calendar. The moon's path was split into 28 Lunar Mansions, and each season had a direction and a guardian. Lunar Atlas uses that sky as the structure for personal memories.</p>
+    </div></div>
     <div class="grid g3">
-      <div class="card"><span class="tag">Keep</span><h3>Save a moment</h3><p>Add a photo, a title and a few lines. The app records the Gregorian date and works out the lunar date (for example 九月三十, 9th month, day 30) and the year's name.</p></div>
-      <div class="card"><span class="tag">Place</span><h3>It becomes a star</h3><p>The memory's season decides its sector of the sky: spring in the east with the Azure Dragon, summer in the south with the Vermilion Bird, autumn in the west with the White Tiger, winter in the north with the Black Tortoise.</p></div>
-      <div class="card"><span class="tag">Return</span><h3>Look around the sky</h3><p>You stand in front of a sphere of your own stars. Drag to turn, zoom toward the stars, open one to read it again, or browse them all in the Archive by lunar year.</p></div>
+      <div class="card"><span class="tag">Designed for</span><h3>Students far from home</h3><p>International and US students who want one personal place for the moments of their lives, instead of a camera roll and scattered chat threads.</p></div>
+      <div class="card"><span class="tag">Angle</span><h3>Time as a sky</h3><p>Each memory gets a lunar date and a season, and the season decides its place in the sky: east and spring, south and summer, west and autumn, north and winter.</p></div>
+      <div class="card"><span class="tag">Feeling</span><h3>Slow and personal</h3><p>One star for each memory. You wander a sky instead of scrolling a feed, in English or 中文.</p></div>
     </div>
   </div>
 </section>
 
 <section id="research">
   <div class="wrap">
-    <div class="sh"><div class="num">01 · Research</div><div><h2>How the sky was divided</h2><p>Ancient Chinese astronomy split the sky along the moon's monthly path into 28 mansions (宿), grouped into four quarters. Each quarter has a guardian animal, a direction, a season and a colour. That structure became the app's information architecture.</p></div></div>
-    <div class="grid g4" style="margin-bottom:20px">
-      <div class="sym"><i style="background:var(--jade)"></i><b>青龙</b><span>Azure Dragon · East · Spring<br>7 mansions, 角 Horn to 箕 Winnowing Basket</span></div>
-      <div class="sym"><i style="background:var(--cinnabar)"></i><b>朱雀</b><span>Vermilion Bird · South · Summer<br>7 mansions, 井 Well to 轸 Chariot</span></div>
-      <div class="sym"><i style="background:var(--silver)"></i><b>白虎</b><span>White Tiger · West · Autumn<br>7 mansions, 奎 Legs to 参 Three Stars</span></div>
-      <div class="sym"><i style="background:var(--amethyst)"></i><b>玄武</b><span>Black Tortoise · North · Winter<br>7 mansions, 斗 Dipper to 壁 Wall</span></div>
-    </div>
+    <div class="sh"><div class="num">02 · Research</div><div><h2>Five interviews</h2><p>I talked with five students about how they keep track of their lives and which dates matter to them. The common thread: none of them had an app made for recording their own life.</p></div></div>
     <div class="grid g3">
-      <div class="card"><span class="tag">Calendar</span><h3>Lunar dates</h3><p>Festivals and family dates in Chinese culture still follow the lunar calendar. Showing both dates side by side lets a memory keep the date people actually remember it by.</p></div>
-      <div class="card"><span class="tag">Visual reference</span><h3>Han dynasty imagery</h3><p>The guardians are drawn as glowing brush-line silhouettes, after the Four Symbols on Han dynasty roof tiles (瓦当) and stone reliefs, rather than as cartoon animals.</p></div>
-      <div class="card"><span class="tag">Classmates</span><h3>No app just for their own life</h3><p>Talking with classmates in the US, most said none of the apps they use is made for recording their own life. Photos sit in a camera roll and notes in chat threads, so nothing gathers the moments in one place.</p></div>
+      <div class="card"><span class="tag">Interview 1 · Guillermo</span><h3>Time as progress</h3><p>Loves working out and wants to record his gym sessions and see how his training trends over time.</p><p class="note">Led to: every memory keeps its date, and the Archive groups memories by month so patterns show.</p></div>
+      <div class="card"><span class="tag">Interview 2 · Andres Garcia</span><h3>Time across two cultures</h3><p>Learning Japanese, he would use the app to keep the small moments with his Japanese girlfriend.</p><p class="note">Led to: photo plus a few lines per memory, and two languages, with your own words never translated.</p></div>
+      <div class="card"><span class="tag">Interviews 3 – 5 · Three Chinese students</span><h3>Time by the moon</h3><p>All three liked the idea of seeing memories by lunar date and festival. They are also my friends, so I treat their enthusiasm with caution: it may be friendship more than the design.</p><p class="note">Led to: the lunar date is shown first; next I need to test with strangers.</p></div>
     </div>
-  </div>
-</section>
+    <div class="card" style="margin-top:20px"><span class="tag">What I asked</span>
+      <ul>
+        <li>How do you keep the moments you want to remember? Which apps do you use?</li>
+        <li>Which dates matter most to you, and which calendar are they on?</li>
+        <li>When you look back, do you search by date, by place, by season or by feeling?</li>
+        <li>Would you use an app made only for your own life? What would make you open it?</li>
+      </ul>
+    </div>
 
-<section id="audience">
-  <div class="wrap">
-    <div class="sh"><div class="num">02 · Audience</div><div><h2>Who it is for</h2><p>Students who want one personal place for the moments of their life, not a feed and not a camera roll. Two classmates shaped the design.</p></div></div>
-    <div class="grid g2" style="margin-bottom:20px">
-      <div class="card"><span class="tag">Persona · Guillermo</span><h3>Tracking his training</h3><p>Guillermo loves working out. He wants to keep a record of his gym sessions and see how his training trends over time. Each session can become a star, and the Archive lays them out month by month so he can look back at how often he trained.</p></div>
-      <div class="card"><span class="tag">Persona · Andres Garcia</span><h3>Moments with someone far away</h3><p>Andres is learning Japanese and would use the app to keep the little moments with his Japanese girlfriend. Photos and a few lines, kept together and easy to return to.</p></div>
+    <p class="sub">Five examples of cultural time</p>
+    <div class="ex">
+      <div class="card"><span class="place">China</span><h3>The 28 Lunar Mansions</h3><p>The sky along the moon's monthly path is divided into 28 mansions, grouped into four quarters with a guardian, a direction and a season. Festivals still follow the lunar calendar.</p></div>
+      <div class="card"><span class="place">Japan</span><h3>72 micro-seasons</h3><p>The old calendar splits the year into 72 kō of about five days each, with poetic names such as “the first peach blossoms”: time read from small changes in nature.</p></div>
+      <div class="card"><span class="place">Andes · Aymara</span><h3>The future is behind</h3><p>Aymara speakers describe the known past as in front of them, because they can see it, and the unknown future as behind them.</p></div>
+      <div class="card"><span class="place">Australia · Kuuk Thaayorre</span><h3>Time runs east to west</h3><p>Asked to arrange events in order, Kuuk Thaayorre speakers lay them from east to west, following the sun, whichever way they are facing.</p></div>
+      <div class="card"><span class="place">Bali</span><h3>The 210-day Pawukon</h3><p>Ten interlocking weekly cycles, from one to ten days long, run at once; a day's character comes from how the cycles meet, not from a number.</p></div>
     </div>
-    <div class="grid g3">
-      <div class="card"><span class="tag">Need</span><h3>Remember by the moon</h3><p>They remember “the Mid-Autumn night we called home”, not “September 17”. The app shows that lunar date first.</p></div>
-      <div class="card"><span class="tag">Need</span><h3>Slow down</h3><p>A sky to wander, not a feed to scroll. One star per memory keeps each one deliberate.</p></div>
-      <div class="card"><span class="tag">Need</span><h3>Two languages</h3><p>English and 中文 switch at any time. Cultural names stay in Chinese with an English gloss, and your own words are never translated.</p></div>
-    </div>
-  </div>
-</section>
+    <p class="note">What they share: time is tied to space, nature and direction. That is why Lunar Atlas places memories in the sky, not in a list.</p>
 
-<section id="concepts">
-  <div class="wrap">
-    <div class="sh"><div class="num">03 · Concepts</div><div><h2>From star chart to sky you stand in</h2><p>The atlas went through many visual directions. Each round asked the same question: how can the cultural sky stay present without crowding the user's memories?</p></div></div>
-    <div class="tl">
-      <figure><img src="assets/process/01-celestial-chart.jpg" alt="Early version: a flat circular celestial chart" loading="lazy"><figcaption><b>1 · Celestial chart</b>A flat, circular star map. Clear, but it read as a diagram, not a sky.</figcaption></figure>
-      <figure><img src="assets/process/02-night-blue.jpg" alt="Deep blue night sky version" loading="lazy"><figcaption><b>2 · Night blue</b>A rotating 3-D sphere of stars on a saturated blue sky.</figcaption></figure>
-      <figure><img src="assets/process/03-painted-guardians.jpg" alt="Painted guardian animals around the stars" loading="lazy"><figcaption><b>3 · Painted guardians</b>Illustrated animals for the Four Symbols. Too literal, and it competed with the memories.</figcaption></figure>
-      <figure><img src="assets/process/04-sculpted-3d.jpg" alt="Sculpted 3-D guardian models" loading="lazy"><figcaption><b>4 · Sculpted 3-D</b>Real 3-D meshes for the guardians. Impressive but heavy, and it felt childish.</figcaption></figure>
-      <figure><img src="assets/process/05-ghost-forms.jpg" alt="Ghostly translucent guardian forms" loading="lazy"><figcaption><b>5 · Ghost forms</b>Translucent forms, with the memory stars as soft grey glowing spheres.</figcaption></figure>
-      <figure><img src="assets/process/06-han-tile-glow.jpg" alt="Glowing Han-tile style silhouettes" loading="lazy"><figcaption><b>6 · Han-tile glow</b>Silhouettes after Han dynasty roof tiles; the 28 mansions became star lines only.</figcaption></figure>
-      <figure><img src="assets/process/07-brush-myth.jpg" alt="Mythic brush-stroke Black Tortoise with cloud scrolls" loading="lazy"><figcaption><b>7 · Brush and myth</b>Richer brush strokes, cloud scrolls, scales and waves for a more mythic feel.</figcaption></figure>
-      <figure class="final"><img src="assets/process/08-first-person-sky.jpg" alt="Final: first-person sky with a distant guardian ahead" loading="lazy"><figcaption><b>8 · First-person sky (final)</b>You stand inside the sky. The memory stars float in front of you; the guardians are far away, one in each direction.</figcaption></figure>
+    <p class="sub">The Chinese sky as information architecture</p>
+    <div class="grid g4">
+      <div class="sym"><i style="background:var(--jade)"></i><b>青龙</b><span>Azure Dragon · East · Spring<br>角 Horn to 箕 Winnowing Basket</span></div>
+      <div class="sym"><i style="background:var(--cinnabar)"></i><b>朱雀</b><span>Vermilion Bird · South · Summer<br>井 Well to 轸 Chariot</span></div>
+      <div class="sym"><i style="background:var(--silver)"></i><b>白虎</b><span>White Tiger · West · Autumn<br>奎 Legs to 参 Three Stars</span></div>
+      <div class="sym"><i style="background:var(--amethyst)"></i><b>玄武</b><span>Black Tortoise · North · Winter<br>斗 Dipper to 壁 Wall</span></div>
     </div>
-    <div class="grid g3" style="margin-top:32px">
-      <div class="card"><span class="tag">Interaction</span><h3>Depth when you zoom</h3><p>Zooming moves you toward your stars. Star dust drifts past, while the far sky barely moves and softens out of focus.</p></div>
-      <div class="card"><span class="tag">Interaction</span><h3>Liquid-glass controls</h3><p>Neutral charcoal glass panels let the moving sky show through the header, dock and detail sheet.</p></div>
-      <div class="card"><span class="tag">Platform</span><h3>A real phone app</h3><p>Installable from the browser (a PWA). It works offline and keeps memories on the device, with backup and restore.</p></div>
-    </div>
-  </div>
-</section>
 
-<section id="arena">
-  <div class="wrap">
-    <div class="sh"><div class="num">04 · Are.na</div><div><h2>Mood and references</h2><p>The board I collected while designing: the feeling of the memories, the cultural sky, and the drawing style for the guardians. More on my <a href="https://www.are.na/xiaowen-ma">Are.na</a>.</p></div></div>
+    <p class="sub" id="arena">Are.na · images by theme</p>
     <div class="refs">
-      <figure><img src="assets/refs/scenes.jpg" alt="Grid of twelve calm, lantern-lit Chinese scenes: alleys, dragon boats, snow, mountains, a teahouse" loading="lazy"><figcaption><b>Memory moods</b>Quiet, lantern-lit scenes that set the tone for the demo memories.</figcaption></figure>
-      <figure><img src="assets/refs/han-starmap-style.jpg" alt="Four star-map panels with glowing line-drawn guardians over constellations" loading="lazy"><figcaption><b>Glowing star-map style</b>Line-drawn guardians glowing over constellation lines: the direction for the final sky.</figcaption></figure>
-      <figure><img src="assets/refs/four-guardians.jpg" alt="Painted dragon, white tiger, vermilion bird and black tortoise" loading="lazy"><figcaption><b>The Four Symbols</b>Studies of the dragon, tiger, bird and tortoise; too literal on their own, so they became silhouettes.</figcaption></figure>
-      <figure><img src="assets/refs/mansion-animals.jpg" alt="Grid of 28 sculpted animals, one for each lunar mansion" loading="lazy"><figcaption><b>28 mansion animals</b>One animal per mansion. Explored in 3-D, then reduced to star lines to keep the sky calm.</figcaption></figure>
+      <figure><img src="assets/refs/scenes.jpg" alt="Grid of twelve calm, lantern-lit Chinese scenes" loading="lazy"><figcaption><b>Mood · memories</b>Quiet, lantern-lit scenes that set the tone for the demo memories.</figcaption></figure>
+      <figure><img src="assets/refs/han-starmap-style.jpg" alt="Star-map panels with glowing line-drawn guardians" loading="lazy"><figcaption><b>Style · glowing star map</b>Line-drawn guardians over constellation lines: the direction for the final sky.</figcaption></figure>
+      <figure><img src="assets/refs/four-guardians.jpg" alt="Painted dragon, tiger, bird and tortoise" loading="lazy"><figcaption><b>Culture · the Four Symbols</b>Studies of the four guardians; too literal on their own, so they became silhouettes.</figcaption></figure>
+      <figure><img src="assets/refs/mansion-animals.jpg" alt="Grid of 28 sculpted mansion animals" loading="lazy"><figcaption><b>Culture · 28 mansion animals</b>One animal per mansion; reduced to star lines to keep the sky calm.</figcaption></figure>
+    </div>
+    <a class="btn ghost arena" href="https://www.are.na/xiaowen-ma">See the full Are.na board ↗</a>
+  </div>
+</section>
+
+<section id="ideas">
+  <div class="wrap">
+    <div class="sh"><div class="num">03 · Ideas</div><div><h2>Five sketches</h2><p>After the Are.na workshop I wrote five four-sentence sketches of how the research could become an interface.</p></div></div>
+    <div class="sketches">
+      <div class="card sketch"><span class="tag">Sketch</span><h3>Lunar diary</h3><p>A journal where every entry shows the lunar date before the Gregorian one. Festivals appear as soft markers through the year. Writing on Mid-Autumn or the Spring Festival links the entry to the same day in earlier years. The calendar becomes a way back into memory.</p></div>
+      <div class="card sketch"><span class="tag">Sketch</span><h3>Moon-phase memories</h3><p>Each memory takes the shape of the moon on the night it happened. A month of entries reads like a strip of moon phases. Full moons mark the moments you want to keep most. You browse by phase as well as by date.</p></div>
+      <div class="card sketch"><span class="tag">Sketch</span><h3>Four seasons, four guardians</h3><p>Memories are sorted into four quarters of the year. Each quarter is guarded by one of the Four Symbols with its colour and direction. Spring memories gather around the Azure Dragon, winter ones around the Black Tortoise. Your year turns like the sky.</p></div>
+      <div class="card sketch"><span class="tag">Sketch</span><h3>28 mansion companions</h3><p>Every memory is assigned one of the 28 Lunar Mansions by its date. Each mansion has its own animal companion. Over time you collect the whole set. The animals tell you where in the sky each memory belongs.</p></div>
+      <div class="card sketch chosen" style="grid-column:1/-1"><span class="tag">Chosen · combined with sketch 3</span><h3>A sky you stand in</h3><p>You stand inside a night sky, and every memory is a star floating in front of you. The guardians of the four directions are far away, one in each direction you turn. Zooming in moves you toward your memories while the distant sky stays still. Opening a star shows its photo, its words and its lunar date.</p><p class="note">Why: it carries the strongest finding from the cultural examples, that time is tied to space and direction, and it gives every interviewee one personal place for their moments, without turning the culture into decoration.</p></div>
     </div>
   </div>
 </section>
 
-<section id="demo">
+<section id="process">
   <div class="wrap">
-    <div class="sh"><div class="num">05 · Demo</div><div><h2>Screen recording</h2><p>Looking around the sky to find each guardian, zooming toward the memory stars, opening a random memory, switching to 中文 and browsing the Archive. All memories shown are AI-generated demo samples.</p></div></div>
-    <div class="vids">
-      <div><video controls playsinline preload="metadata" poster="assets/video/desktop-poster.jpg" src="assets/video/lunar-atlas-desktop.mp4" aria-label="Desktop screen recording of Lunar Atlas"></video><p>Desktop · 1440 × 900</p></div>
-      <div class="phone"><video controls playsinline preload="metadata" poster="assets/video/phone-poster.jpg" src="assets/video/lunar-atlas-phone.mp4" aria-label="Phone screen recording of Lunar Atlas"></video><p>Phone · 390 × 844</p></div>
+    <div class="sh"><div class="num">04 · Process</div><div><h2>Designing by writing</h2><p>I designed by prompting: describe, look, react, rewrite. Each version below came from a prompt, and each prompt was a reaction to the version before it.</p></div></div>
+    <div class="tl">
+      <figure><img src="assets/process/01-celestial-chart.jpg" alt="Flat circular celestial chart" loading="lazy"><figcaption><b>1 · Celestial chart</b>First prompt: memories as stars on a Chinese star chart. Clear, but it read as a diagram.</figcaption></figure>
+      <figure><img src="assets/process/02-night-blue.jpg" alt="Rotating sphere on a blue sky" loading="lazy"><figcaption><b>2 · Night blue</b>Asked for a sky you can turn: a rotating 3-D sphere of stars.</figcaption></figure>
+      <figure><img src="assets/process/03-painted-guardians.jpg" alt="Painted guardian animals" loading="lazy"><figcaption><b>3 · Painted guardians</b>Added the Four Symbols as painted animals around the stars.</figcaption></figure>
+      <figure><img src="assets/process/04-sculpted-3d.jpg" alt="Sculpted 3-D guardian" loading="lazy"><figcaption><b>4 · Sculpted 3-D</b><span class="prompt">“Sculpt genuine 3-D geometry … no flat planes, sprites or billboards.”</span></figcaption></figure>
+      <figure><img src="assets/process/05-ghost-forms.jpg" alt="Translucent ghost forms" loading="lazy"><figcaption><b>5 · Ghost forms</b><span class="prompt">“把各个星宿改成虚影，这个太幼稚了 … 故事点做成散发柔和光的球体”<small>Turn the mansions into ghost forms, this is too childish … make the story stars soft glowing spheres.</small></span></figcaption></figure>
+      <figure><img src="assets/process/06-han-tile-glow.jpg" alt="Han-tile glowing silhouettes" loading="lazy"><figcaption><b>6 · Han-tile glow</b><span class="prompt">“这种画风” + a reference image<small>This drawing style. Then: only draw the Four Symbols; keep the 28 mansions as star lines.</small></span></figcaption></figure>
+      <figure><img src="assets/process/07-brush-myth.jpg" alt="Mythic brush-stroke tortoise" loading="lazy"><figcaption><b>7 · Brush and myth</b><span class="prompt">“还是太幼稚了，更丰富更神话一点”<small>Still too childish; richer and more mythic.</small></span></figcaption></figure>
+      <figure class="final"><img src="assets/process/08-first-person-sky.jpg" alt="First-person sky with a distant guardian" loading="lazy"><figcaption><b>8 · First-person sky</b><span class="prompt">“要非常远 … 类似于第一视角，面前有一个星星做的球”<small>Very far away … like first person, with a ball of stars in front of me.</small></span></figcaption></figure>
+    </div>
+    <div class="grid g3" style="margin-top:28px">
+      <div class="card"><span class="tag">What changed</span><h3>From literal to distant</h3><p>Every round removed literal imagery. The guardians went from painted animals to faint silhouettes on the horizon, so the culture frames the memories instead of competing with them.</p></div>
+      <div class="card"><span class="tag">What changed</span><h3>From object to place</h3><p>The atlas started as an object you look at and ended as a place you stand in, with depth, star dust and focus when you zoom.</p></div>
+      <div class="card"><span class="tag">What changed</span><h3>From one language to two</h3><p>An English / 中文 switch, with cultural names kept in Chinese with an English gloss, so classmates outside China could use it.</p></div>
     </div>
   </div>
 </section>
 
-<section id="identity">
+<section id="app">
   <div class="wrap">
-    <div class="sh"><div class="num">06 · Identity</div><div><h2>Name, logo and icon</h2><p><span class="zh">星藏</span> means “kept in the stars”. The mark is a single four-pointed star, one memory, with four dots for the four directions and their guardians.</p></div></div>
-    <div class="id">
+    <div class="sh"><div class="num">05 · The app</div><div><h2>Lunar Atlas, working</h2><p>One flow: look around the sky to find the guardians, zoom toward the memory stars, open a memory, switch to 中文 and browse the Archive. Memories shown are AI-generated demo samples.</p></div></div>
+    <div class="appGrid">
+      <div>
+        <video controls playsinline preload="metadata" poster="assets/video/desktop-poster.jpg" src="assets/video/lunar-atlas-desktop.mp4" aria-label="Desktop screen recording of Lunar Atlas"></video>
+        <p class="note">Desktop · 87 seconds</p>
+        <div class="qrBox"><img src="assets/app/qr-app.png" alt="QR code that opens the Lunar Atlas demo on a phone"><p><b style="color:var(--ink)">Open it on your phone.</b><br>Scan to open the live demo. In Safari, tap Share › Add to Home Screen to install it as an app.<br><a href="https://des112-f26.github.io/lunar-atlas/">des112-f26.github.io/lunar-atlas</a></p></div>
+      </div>
+      <div><video controls playsinline preload="metadata" poster="assets/video/phone-poster.jpg" src="assets/video/lunar-atlas-phone.mp4" aria-label="Phone screen recording of Lunar Atlas"></video><p class="note">Phone · 82 seconds</p></div>
+    </div>
+
+    <p class="sub" id="identity">Identity · icon and wordmark explorations</p>
+    <div class="explore">
+      <figure><img src="assets/identity/explore/01-moon.svg" alt="Exploration 1: crescent moon icon with a light serif wordmark"><figcaption><b>1 · Moon</b>A crescent for the lunar calendar. Clear, but generic: many apps use a moon.</figcaption></figure>
+      <figure><img src="assets/identity/explore/02-seal.svg" alt="Exploration 2: red seal stamp icon with 星藏"><figcaption><b>2 · Seal</b>A red name seal. Strongly Chinese, but it says “tradition”, not “sky”.</figcaption></figure>
+      <figure><img src="assets/identity/explore/03-ring.svg" alt="Exploration 3: ring of 28 dots around a centre"><figcaption><b>3 · 28-mansion ring</b>All 28 mansions in four colours. Accurate, but too busy at icon size.</figcaption></figure>
+      <figure class="pick"><img src="assets/identity/wordmark-on-dark.svg" alt="Final: four-pointed star with four coloured dots and the 星藏 wordmark"><figcaption><b>Final · One star, four directions</b>Chosen because it is the app's core idea in one shape: one memory is one star, and the four dots are the four guardians and seasons.</figcaption></figure>
+    </div>
+    <div class="id" style="margin-top:20px">
       <div class="grid">
-        <div class="logoBox"><img src="assets/identity/logo-dark.png" alt="Lunar Atlas logo on dark" style="width:min(520px,100%)"></div>
-        <div class="logoBox light"><img src="assets/identity/logo-light.png" alt="Lunar Atlas logo on light" style="width:min(520px,100%)"></div>
+        <div class="logoBox"><img src="assets/identity/wordmark-on-dark.svg" alt="Wordmark on dark" style="width:min(520px,100%)"></div>
+        <div class="logoBox light"><img src="assets/identity/wordmark-on-light.svg" alt="Wordmark on light" style="width:min(520px,100%)"></div>
       </div>
       <div class="card">
-        <img src="assets/identity/app-icon-1024.png" alt="Square app icon" style="width:160px;border-radius:22%;margin-bottom:18px">
-        <h3>App icon</h3>
-        <p>Square, solid background, no transparency; the phone rounds the corners.</p>
+        <img src="assets/identity/app-icon-1024.png" alt="Square app icon" style="width:150px;border-radius:22%;margin-bottom:16px">
+        <h3>Wordmark and icon</h3>
+        <p>星藏 means “kept in the stars”. The Chinese is set in a Song-style serif, the type of woodblock-printed almanacs; LUNAR ATLAS is widely tracked, like stars spaced along a line.</p>
         <div class="swatches">
           <span class="sw"><i style="background:#0c0d10"></i>Charcoal</span>
           <span class="sw"><i style="background:var(--jade)"></i>Jade · East</span>
           <span class="sw"><i style="background:var(--cinnabar)"></i>Cinnabar · South</span>
-          <span class="sw"><i style="background:var(--silver)"></i>Moon silver · West</span>
+          <span class="sw"><i style="background:var(--silver)"></i>Silver · West</span>
           <span class="sw"><i style="background:var(--amethyst)"></i>Amethyst · North</span>
         </div>
-        <div class="dl"><a href="assets/identity/logo-mark.svg" download>Logo mark (SVG)</a><a href="assets/identity/logo-dark.png" download>Logo (PNG, dark)</a><a href="assets/identity/logo-light.png" download>Logo (PNG, light)</a><a href="assets/identity/app-icon-1024.png" download>Icon 1024</a></div>
+        <div class="dl"><a href="assets/identity/wordmark-on-dark.svg" download>Wordmark SVG (dark)</a><a href="assets/identity/wordmark-on-light.svg" download>Wordmark SVG (light)</a><a href="assets/identity/app-icon-1024.png" download>Icon 1024 PNG</a></div>
       </div>
+    </div>
+  </div>
+</section>
+
+<section id="reflection">
+  <div class="wrap">
+    <div class="sh"><div class="num">06 · Reflection</div><div><h2>What I learned</h2><p>An honest look at the project, and how AI was part of it.</p></div></div>
+    <div class="cols">
+      <div class="card"><span class="tag">What worked</span><ul><li>The Four Symbols gave the app a real structure, not just a look: season decides place.</li><li>The first-person sky makes memories feel held inside something larger.</li><li>Two languages and an installable, offline phone app.</li></ul></div>
+      <div class="card"><span class="tag">What did not</span><ul><li>Three of five interviews were with friends, so the feedback is likely too positive.</li><li>Many rounds went into visuals; the literal 3-D animals were a detour.</li><li>Guillermo's training trends are only a monthly list, not a real chart.</li><li>Memories stay on one device; there is no sync.</li></ul></div>
+      <div class="card"><span class="tag">What's next</span><ul><li>Test with strangers and people outside Chinese culture.</li><li>Add a trends view and festival reminders.</li><li>Optional sync between phone and laptop.</li></ul></div>
+    </div>
+    <div class="grid g2" style="margin-top:20px">
+      <div class="card"><span class="tag">How I used AI</span><p>I designed by writing prompts and reacting to each version. Claude wrote and revised the app code, the visual effects and this website from my prompts. ChatGPT made the concept art for the 28 mansion animals and the Four Symbols. The 12 demo memories and their photos are AI-generated samples, labelled in the app. The research, interviews, decisions and taste are mine.</p></div>
+      <div class="card"><span class="tag">Tools and credits</span><ul><li>Claude, ChatGPT, Are.na, Figma, GitHub Pages</li><li>Fonts: Inter and Noto Serif SC (SIL Open Font License)</li><li>Star names and mansion groupings from traditional Chinese astronomy</li><li>Interviewees: Guillermo, Andres Garcia and three classmates</li></ul><div class="btns" style="margin-top:16px"><a class="btn ghost" href="https://github.com/des112-f26/lunar-atlas">GitHub repo ↗</a><a class="btn ghost" href="https://www.are.na/xiaowen-ma">Are.na board ↗</a></div></div>
     </div>
   </div>
 </section>
@@ -269,9 +347,9 @@ ul.clean{margin:0;padding-left:1.1em;color:var(--ink2)}ul.clean li{margin:4px 0}
 <footer>
   <div class="wrap">
     <span><span class="zh">星藏</span> Lunar Atlas · Xiaowen Ma · DES 112, Fall 2026</span>
-    <a href="https://des112-f26.github.io/lunar-atlas/">Live app</a>
-    <a href="https://github.com/des112-f26/lunar-atlas">GitHub repository</a>
-    <a href="https://maxiaowen-afk.github.io/MaMXW/projects.html#lunar-atlas">Portfolio</a>
+    <a href="https://des112-f26.github.io/lunar-atlas/">Live demo</a>
+    <a href="https://github.com/des112-f26/lunar-atlas">GitHub</a>
+    <a href="https://www.are.na/xiaowen-ma">Are.na</a>
   </div>
 </footer>
 </body>
