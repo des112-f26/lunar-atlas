@@ -93,7 +93,10 @@ h3{font:600 20px/1.35 var(--sans);margin:0 0 8px}
 .tl .final img{outline:2px solid var(--silver);outline-offset:3px}
 
 /* are.na */
-.refs{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}.refs figure{margin:0}.refs img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;border:1px solid var(--line)}.refs figcaption{margin-top:12px;font-size:15px;color:var(--ink2)}.refs figcaption b{display:block;color:var(--ink);font-weight:600}
+.refs{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-bottom:28px}.refs-3{grid-template-columns:repeat(3,1fr)}.refs-2{grid-template-columns:repeat(2,1fr);max-width:50%}.refs a{display:block}
+.agroup{font:600 18px/1.3 var(--sans);margin:8px 0 14px}.agroup span{display:block;font-weight:400;font-size:15px;color:var(--ink2);margin-top:4px}
+@media (max-width:900px){.refs-2{max-width:none}.refs-3,.refs-2{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:520px){.refs,.refs-3,.refs-2{grid-template-columns:1fr 1fr}}.refs figure{margin:0}.refs img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;border:1px solid var(--line)}.refs figcaption{margin-top:12px;font-size:15px;color:var(--ink2)}.refs figcaption b{display:block;color:var(--ink);font-weight:600}
 @media (max-width:900px){.refs{grid-template-columns:repeat(2,1fr)}}
 .arena{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
 @media (max-width:760px){.arena{grid-template-columns:repeat(2,1fr)}}
@@ -242,14 +245,16 @@ ul.clean{margin:0;padding-left:1.1em;color:var(--ink2)}ul.clean li{margin:4px 0}
       <div class="sym"><i style="background:var(--amethyst)"></i><b>玄武</b><span>Black Tortoise · North · Winter<br>斗 Dipper to 壁 Wall</span></div>
     </div>
 
-    <p class="sub" id="arena">Are.na · images by theme</p>
-    <div class="refs">
-      <figure><img src="assets/refs/scenes.jpg" alt="Grid of twelve calm, lantern-lit Chinese scenes" loading="lazy"><figcaption><b>Mood · memories</b>Quiet, lantern-lit scenes that set the tone for the demo memories.</figcaption></figure>
-      <figure><img src="assets/refs/han-starmap-style.jpg" alt="Star-map panels with glowing line-drawn guardians" loading="lazy"><figcaption><b>Style · glowing star map</b>Line-drawn guardians over constellation lines: the direction for the final sky.</figcaption></figure>
-      <figure><img src="assets/refs/four-guardians.jpg" alt="Painted dragon, tiger, bird and tortoise" loading="lazy"><figcaption><b>Culture · the Four Symbols</b>Studies of the four guardians; too literal on their own, so they became silhouettes.</figcaption></figure>
-      <figure><img src="assets/refs/mansion-animals.jpg" alt="Grid of 28 sculpted mansion animals" loading="lazy"><figcaption><b>Culture · 28 mansion animals</b>One animal per mansion; reduced to star lines to keep the sky calm.</figcaption></figure>
-    </div>
-    <a class="btn ghost arena" href="https://www.are.na/xiaowen-ma">See the full Are.na board ↗</a>
+
+    <p class="sub" id="arena">Are.na · “The Shape of Time”</p>
+    <p class="note" style="margin-top:-6px;margin-bottom:18px">My board asks what shape time takes. Most images show time as a number to track; a few show it as a story or a feeling. Lunar Atlas sides with the last two: time you return to and feel, not time you measure.</p>
+    <h3 class="agroup">Time as a number<span>Watches and screen-time apps turn time into data to track and limit.</span></h3>
+    <div class="refs refs-4"><figure><a href="https://www.are.na/block/28605166"><img src="https://d2w9rnfcy7mm78.cloudfront.net/28605166/original_911772cb087e0c9d3dec160efd53835a.gif?1717692870" alt="Apple Watch Pro feature recap collage" loading="lazy" referrerpolicy="no-referrer"></a><figcaption><b>Apple Watch Pro</b>Time as stats: hours, steps, battery.</figcaption></figure><figure><a href="https://www.are.na/block/63142"><img src="https://images.are.na/eyJidWNrZXQiOiJhcmVuYV9pbWFnZXMiLCJrZXkiOiI2MzE0Mi9vcmlnaW5hbF9mM2E0MmJiOTE2ZTQxOTE3YjUyMDlkZWE2YzZmYWE5NS5qcGciLCJlZGl0cyI6eyJyZXNpemUiOnsid2lkdGgiOjYwMCwiaGVpZ2h0Ijo2MDAsImZpdCI6Imluc2lkZSIsIndpdGhvdXRFbmxhcmdlbWVudCI6dHJ1ZX0sIndlYnAiOnsicXVhbGl0eSI6NzV9LCJqcGVnIjp7InF1YWxpdHkiOjc1fSwicm90YXRlIjpudWxsfX0=" alt="Wristwatch whose hour markers are app icons" loading="lazy" referrerpolicy="no-referrer"></a><figcaption><b>A watch made of apps</b>Even the clock face becomes software icons.</figcaption></figure><figure><a href="https://www.are.na/block/29285832"><img src="https://images.are.na/eyJidWNrZXQiOiJhcmVuYV9pbWFnZXMiLCJrZXkiOiIyOTI4NTgzMi9vcmlnaW5hbF8zMjA1MGM2MGUyOWU4ZTU2MjU0ZGNhNDFkZjUxZTRmYi5wbmciLCJlZGl0cyI6eyJyZXNpemUiOnsid2lkdGgiOjYwMCwiaGVpZ2h0Ijo2MDAsImZpdCI6Imluc2lkZSIsIndpdGhvdXRFbmxhcmdlbWVudCI6dHJ1ZX0sIndlYnAiOnsicXVhbGl0eSI6NzV9LCJmbGF0dGVuIjp7ImJhY2tncm91bmQiOnsiciI6MjAzLCJnIjoyMDMsImIiOjIwM319LCJqcGVnIjp7InF1YWxpdHkiOjc1fSwicm90YXRlIjpudWxsfX0=" alt="Opal screen time app website" loading="lazy" referrerpolicy="no-referrer"></a><figcaption><b>Opal</b>“Focus is hard”: an app that sells control over screen time.</figcaption></figure><figure><a href="https://www.are.na/block/47341013"><img src="https://images.are.na/eyJidWNrZXQiOiJhcmVuYV9pbWFnZXMiLCJrZXkiOiI0NzM0MTAxMy9vcmlnaW5hbF85OTYxZWEwMGIwMDg2NDZkMjAyNjA2MjYtMi1ndjRlMDcucG5nIiwiZWRpdHMiOnsicmVzaXplIjp7IndpZHRoIjo2MDAsImhlaWdodCI6NjAwLCJmaXQiOiJpbnNpZGUiLCJ3aXRob3V0RW5sYXJnZW1lbnQiOnRydWV9LCJ3ZWJwIjp7InF1YWxpdHkiOjc1fSwiZmxhdHRlbiI6eyJiYWNrZ3JvdW5kIjp7InIiOjIwMywiZyI6MjAzLCJiIjoyMDN9fSwianBlZyI6eyJxdWFsaXR5Ijo3NX0sInJvdGF0ZSI6bnVsbH19" alt="Phone screen showing daily screen time bars" loading="lazy" referrerpolicy="no-referrer"></a><figcaption><b>Screen time UI</b>Bars and totals: the day as a chart.</figcaption></figure></div>
+    <h3 class="agroup">Time as a story<span>Pop culture imagines time as something you can travel through.</span></h3>
+    <div class="refs refs-2"><figure><a href="https://www.are.na/block/48772652"><img src="https://images.are.na/eyJidWNrZXQiOiJhcmVuYV9pbWFnZXMiLCJrZXkiOiI0ODc3MjY1Mi9vcmlnaW5hbF80MTg2N2U4YWEzNGU3ZTA4NWIzOWM5ODdlMzg5NGNmZi5qcGVnIiwiZWRpdHMiOnsicmVzaXplIjp7IndpZHRoIjo2MDAsImhlaWdodCI6NjAwLCJmaXQiOiJpbnNpZGUiLCJ3aXRob3V0RW5sYXJnZW1lbnQiOnRydWV9LCJ3ZWJwIjp7InF1YWxpdHkiOjc1fSwianBlZyI6eyJxdWFsaXR5Ijo3NX0sInJvdGF0ZSI6bnVsbH19" alt="Graphic Back to the Future poster with lightning shapes" loading="lazy" referrerpolicy="no-referrer"></a><figcaption><b>Feel the Flux</b>A poster where time is pure energy and motion.</figcaption></figure><figure><a href="https://www.are.na/block/48773020"><img src="https://images.are.na/eyJidWNrZXQiOiJhcmVuYV9pbWFnZXMiLCJrZXkiOiI0ODc3MzAyMC9vcmlnaW5hbF80YTNiM2IwZWJjMjE3MDM3NmRiZTEyYjQwNWVhZDM5Ny5qcGVnIiwiZWRpdHMiOnsicmVzaXplIjp7IndpZHRoIjo2MDAsImhlaWdodCI6NjAwLCJmaXQiOiJpbnNpZGUiLCJ3aXRob3V0RW5sYXJnZW1lbnQiOnRydWV9LCJ3ZWJwIjp7InF1YWxpdHkiOjc1fSwianBlZyI6eyJxdWFsaXR5Ijo3NX0sInJvdGF0ZSI6bnVsbH19" alt="Back to the Future movie poster" loading="lazy" referrerpolicy="no-referrer"></a><figcaption><b>Back to the Future</b>Time as a road you can drive back down.</figcaption></figure></div>
+    <h3 class="agroup">Time as a feeling<span>Time that bends, waits or only ever says “now”.</span></h3>
+    <div class="refs refs-3"><figure><a href="https://www.are.na/block/52240191"><img src="https://d2w9rnfcy7mm78.cloudfront.net/52240191/original_fe4714c61e61dfd660ba7d852c86852e.gif?1793609328" alt="Animated character tapping a big clock" loading="lazy" referrerpolicy="no-referrer"></a><figcaption><b>Waiting on the clock</b>Time felt as impatience.</figcaption></figure><figure><a href="https://www.are.na/block/652845"><img src="https://images.are.na/eyJidWNrZXQiOiJhcmVuYV9pbWFnZXMiLCJrZXkiOiI2NTI4NDUvb3JpZ2luYWxfNjI2NjBhNGFhNTRmYzFlYjk1YjMzNmFhZTI4NDRjYjYuanBnIiwiZWRpdHMiOnsicmVzaXplIjp7IndpZHRoIjo2MDAsImhlaWdodCI6NjAwLCJmaXQiOiJpbnNpZGUiLCJ3aXRob3V0RW5sYXJnZW1lbnQiOnRydWV9LCJ3ZWJwIjp7InF1YWxpdHkiOjc1fSwianBlZyI6eyJxdWFsaXR5Ijo3NX0sInJvdGF0ZSI6bnVsbH19" alt="Painting of melting clocks on a beach" loading="lazy" referrerpolicy="no-referrer"></a><figcaption><b>Melting time</b>Dalí: memory makes clocks go soft.</figcaption></figure><figure><a href="https://www.are.na/block/11304169"><img src="https://images.are.na/eyJidWNrZXQiOiJhcmVuYV9pbWFnZXMiLCJrZXkiOiIxMTMwNDE2OS9vcmlnaW5hbF8wNjRmOTBhZWI3OTY0ZmUwNmY4NTdmYWRhYzA1Njk5ZS5qcGciLCJlZGl0cyI6eyJyZXNpemUiOnsid2lkdGgiOjYwMCwiaGVpZ2h0Ijo2MDAsImZpdCI6Imluc2lkZSIsIndpdGhvdXRFbmxhcmdlbWVudCI6dHJ1ZX0sIndlYnAiOnsicXVhbGl0eSI6NzV9LCJqcGVnIjp7InF1YWxpdHkiOjc1fSwicm90YXRlIjpudWxsfX0=" alt="Wall clock with the word Now at every hour" loading="lazy" referrerpolicy="no-referrer"></a><figcaption><b>Now, now, now</b>A clock where every hour is “now”.</figcaption></figure></div>
+    <a class="btn primary arena" href="https://www.are.na/ui-ux-uc-davis-v4s7pns60my/the-shape-of-time-hfgjiaaimgg">Open the full Are.na board ↗</a>
   </div>
 </section>
 
@@ -278,6 +283,14 @@ ul.clean{margin:0;padding-left:1.1em;color:var(--ink2)}ul.clean li{margin:4px 0}
       <figure><img src="assets/process/06-han-tile-glow.jpg" alt="Han-tile glowing silhouettes" loading="lazy"><figcaption><b>6 · Han-tile glow</b><span class="prompt">“这种画风” + a reference image<small>This drawing style. Then: only draw the Four Symbols; keep the 28 mansions as star lines.</small></span></figcaption></figure>
       <figure><img src="assets/process/07-brush-myth.jpg" alt="Mythic brush-stroke tortoise" loading="lazy"><figcaption><b>7 · Brush and myth</b><span class="prompt">“还是太幼稚了，更丰富更神话一点”<small>Still too childish; richer and more mythic.</small></span></figcaption></figure>
       <figure class="final"><img src="assets/process/08-first-person-sky.jpg" alt="First-person sky with a distant guardian" loading="lazy"><figcaption><b>8 · First-person sky</b><span class="prompt">“要非常远 … 类似于第一视角，面前有一个星星做的球”<small>Very far away … like first person, with a ball of stars in front of me.</small></span></figcaption></figure>
+    </div>
+
+    <p class="sub">Visual references I prompted with</p>
+    <div class="refs">
+      <figure><img src="assets/refs/scenes.jpg" alt="Grid of twelve calm, lantern-lit Chinese scenes" loading="lazy"><figcaption><b>Memory moods</b>Quiet, lantern-lit scenes for the demo memories.</figcaption></figure>
+      <figure><img src="assets/refs/han-starmap-style.jpg" alt="Star-map panels with glowing line-drawn guardians" loading="lazy"><figcaption><b>Glowing star map</b>The reference behind “这种画风”.</figcaption></figure>
+      <figure><img src="assets/refs/four-guardians.jpg" alt="Painted dragon, tiger, bird and tortoise" loading="lazy"><figcaption><b>The Four Symbols</b>Too literal on their own, so they became silhouettes.</figcaption></figure>
+      <figure><img src="assets/refs/mansion-animals.jpg" alt="Grid of 28 sculpted mansion animals" loading="lazy"><figcaption><b>28 mansion animals</b>Explored in 3-D, then reduced to star lines.</figcaption></figure>
     </div>
     <div class="grid g3" style="margin-top:28px">
       <div class="card"><span class="tag">What changed</span><h3>From literal to distant</h3><p>Every round removed literal imagery. The guardians went from painted animals to faint silhouettes on the horizon, so the culture frames the memories instead of competing with them.</p></div>
@@ -338,7 +351,7 @@ ul.clean{margin:0;padding-left:1.1em;color:var(--ink2)}ul.clean li{margin:4px 0}
     </div>
     <div class="grid g2" style="margin-top:20px">
       <div class="card"><span class="tag">How I used AI</span><p>I designed by writing prompts and reacting to each version. Claude wrote and revised the app code, the visual effects and this website from my prompts. ChatGPT made the concept art for the 28 mansion animals and the Four Symbols. The 12 demo memories and their photos are AI-generated samples, labelled in the app. The research, interviews, decisions and taste are mine.</p></div>
-      <div class="card"><span class="tag">Tools and credits</span><ul><li>Claude, ChatGPT, Are.na, Figma, GitHub Pages</li><li>Fonts: Inter and Noto Serif SC (SIL Open Font License)</li><li>Star names and mansion groupings from traditional Chinese astronomy</li><li>Interviewees: Guillermo, Andres Garcia and three classmates</li></ul><div class="btns" style="margin-top:16px"><a class="btn ghost" href="https://github.com/des112-f26/lunar-atlas">GitHub repo ↗</a><a class="btn ghost" href="https://www.are.na/xiaowen-ma">Are.na board ↗</a></div></div>
+      <div class="card"><span class="tag">Tools and credits</span><ul><li>Claude, ChatGPT, Are.na, Figma, GitHub Pages</li><li>Fonts: Inter and Noto Serif SC (SIL Open Font License)</li><li>Star names and mansion groupings from traditional Chinese astronomy</li><li>Interviewees: Guillermo, Andres Garcia and three classmates</li></ul><div class="btns" style="margin-top:16px"><a class="btn ghost" href="https://github.com/des112-f26/lunar-atlas">GitHub repo ↗</a><a class="btn ghost" href="https://www.are.na/ui-ux-uc-davis-v4s7pns60my/the-shape-of-time-hfgjiaaimgg">Are.na board ↗</a></div></div>
     </div>
   </div>
 </section>
@@ -349,7 +362,7 @@ ul.clean{margin:0;padding-left:1.1em;color:var(--ink2)}ul.clean li{margin:4px 0}
     <span><span class="zh">星藏</span> Lunar Atlas · Xiaowen Ma · DES 112, Fall 2026</span>
     <a href="https://des112-f26.github.io/lunar-atlas/">Live demo</a>
     <a href="https://github.com/des112-f26/lunar-atlas">GitHub</a>
-    <a href="https://www.are.na/xiaowen-ma">Are.na</a>
+    <a href="https://www.are.na/ui-ux-uc-davis-v4s7pns60my/the-shape-of-time-hfgjiaaimgg">Are.na</a>
   </div>
 </footer>
 </body>

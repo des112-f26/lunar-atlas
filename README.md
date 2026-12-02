@@ -8,7 +8,7 @@ DES 112 · Cultural Time App · Xiaowen Ma · UC Davis, Fall 2026
 
 - **Live demo:** https://des112-f26.github.io/lunar-atlas/
 - **Documentation website:** https://des112-f26.github.io/lunar-atlas/docs/
-- **Are.na:** https://www.are.na/xiaowen-ma
+- **Are.na board ("The Shape of Time"):** https://www.are.na/ui-ux-uc-davis-v4s7pns60my/the-shape-of-time-hfgjiaaimgg
 
 ## What it is
 
